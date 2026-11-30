@@ -134,7 +134,7 @@ h2 span { display: inline-block; margin-left: 14px; font-size: 13px; color: var(
   .page-width, .header-inner { width: calc(100% - 48px); }
   .header-inner { min-height: 0; flex-direction: column; align-items: stretch; padding-block: 14px; gap: 10px; }
   .site-title { align-self: flex-start; font-size: 13px; }
-  .site-header nav { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+  .site-header nav { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); gap: 8px; }
   .site-header nav a { min-width: 0; min-height: 46px; padding: 8px 4px; font-size: 14px; letter-spacing: .02em; white-space: nowrap; }
   .profile { padding: 32px 0; }
   .profile-about { margin-top: 24px; }
@@ -209,6 +209,59 @@ h2 span { display: inline-block; margin-left: 14px; font-size: 13px; color: var(
 .skill-link:hover { text-decoration-color: currentColor; }
 @media (max-width: 700px) {
   .skill-link { min-height: 36px; }
+}
+
+.app-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+.app-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  text-decoration: none;
+}
+.app-card:hover, .app-card:focus-visible {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.app-card > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+  background: var(--placeholder);
+}
+.app-card-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 13px 16px 16px;
+}
+.app-card h3 { font-size: 17px; line-height: 1.4; font-weight: 600; }
+.app-card p { grid-column: 1 / -1; font-size: 13px; line-height: 1.7; color: var(--secondary); }
+.app-card-arrow {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 14px;
+}
+.app-card:hover .app-card-arrow, .app-card:focus-visible .app-card-arrow {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
 }
 
 .contact-description { font-size: 14px; line-height: 1.8; color: var(--secondary); }
