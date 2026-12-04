@@ -1,0 +1,109 @@
+/* Offset, overlapping fades keep the moving edge diffuse in both directions. */
+[data-reversible-headings] .heading-band[data-scroll-beam] {
+  --fade-x: calc(var(--heading-fill) * 1.32 - 16%);
+  --text-split: clamp(0%, calc(var(--fade-x) - 6.8%), 100%);
+  --lobe-a: 14%;
+  --lobe-b: 58%;
+  --lobe-c: 87%;
+  --fill-mask:
+    linear-gradient(90deg, #000 calc(var(--fade-x) - 9%), transparent var(--fade-x)),
+    radial-gradient(ellipse 9% 42% at calc(var(--fade-x) - 6%) var(--lobe-a), #000d, #000a 28%, transparent 98%),
+    radial-gradient(ellipse 8% 33% at calc(var(--fade-x) - 3.8%) var(--lobe-b), #000b, #0007 27%, transparent 96%),
+    radial-gradient(ellipse 7% 45% at calc(var(--fade-x) - 5.5%) var(--lobe-c), #000c, #0006 30%, transparent 93%),
+    radial-gradient(ellipse 4% 20% at calc(var(--fade-x) + .5%) var(--lobe-a), #0005, transparent 96%),
+    radial-gradient(ellipse 3% 19% at calc(var(--fade-x) - .6%) var(--lobe-c), #0006, transparent 92%);
+}
+#awards .heading-band[data-scroll-beam], #skills .heading-band[data-scroll-beam] {
+  --lobe-a: 81%;
+  --lobe-b: 23%;
+  --lobe-c: 57%;
+}
+[data-reversible-headings="threshold"] .chapter-heading.heading-band[data-scroll-beam] {
+  --band-shade: #4a606b;
+}
+[data-reversible-headings="threshold"] .coauthored-disclosure .heading-band[data-scroll-beam] {
+  --band-shade: #536872;
+}
+[data-reversible-headings] .heading-band.has-scroll-beam[data-scroll-beam] {
+  transition-duration: .82s;
+  transition-timing-function: cubic-bezier(.25,.57,.37,1);
+}
+[data-reversible-headings] .heading-band.has-scroll-beam[data-scroll-beam]::before {
+  clip-path: none;
+  mask-image: var(--fill-mask);
+  mask-repeat: no-repeat;
+}
+[data-reversible-headings] .chapter-heading.heading-band[data-scroll-beam]::after { content: none; }
+[data-reversible-headings] .heading-band.has-scroll-beam > .beam-layout:not(.beam-copy) {
+  clip-path: inset(0 0 0 var(--text-split));
+}
+[data-reversible-headings] .heading-band .beam-copy {
+  clip-path: inset(0 calc(100% - var(--text-split)) 0 0);
+}
+
+/* Award articles, official lists, and certificates are equivalent destinations. */
+#awards .award-link { gap: 6px; }
+#awards .award-link a {
+  justify-content: center;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid #75939a;
+  border-radius: 4px;
+  background: rgb(255 255 255 / .28);
+  color: #164b59;
+  font-size: 13px;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: normal;
+  text-align: center;
+}
+#awards .award-link a:hover,
+#awards .award-link a:focus-visible {
+  transform: none;
+  background: #edf6f7;
+  border-color: #24566a;
+  color: #0c3c4b;
+}
+
+.photo-paper-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.photo-paper-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+}
+.conference-track.is-dragging .photo-paper-link { cursor: grabbing; }
+.slide-caption {
+  width: fit-content;
+  color: inherit;
+  text-decoration: none;
+}
+.slide-caption::after {
+  content: " ↓";
+  color: #1e5262;
+  margin-left: 3px;
+}
+.slide-caption:hover,
+.conference-gallery:has(.photo-paper-link:hover) .slide-caption,
+.conference-gallery:has(.photo-paper-link:focus-visible) .slide-caption {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.publication h3[tabindex]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+@media (max-width:680px) {
+  #awards .award-link a { min-height:44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reversible-headings] .heading-band.has-scroll-beam[data-scroll-beam] { transition: none; }
+}
+@media (forced-colors: active), print {
+  [data-reversible-headings] .heading-band.has-scroll-beam > .beam-layout:not(.beam-copy) { clip-path: none; }
+  #awards .award-link a { border-color: currentColor; }
+}
