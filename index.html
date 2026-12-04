@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="中央大学大学院の妻鹿成紘がハプティクス・VR・遠隔操作の研究を紹介するウェブサイトで論文や受賞歴のほかコードや装置の製作資料と自作アプリを掲載">
+  
   <meta name="color-scheme" content="light">
   <title>妻鹿 成紘のウェブサイト</title>
   <link rel="canonical" href="https://mega9473.github.io/">
@@ -26,593 +27,230 @@
   }
   </script>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="assets/portfolio/base.css">
-  <link rel="stylesheet" href="assets/portfolio/layout.css">
-  <link rel="stylesheet" href="assets/portfolio/glass.css">
-  <link rel="stylesheet" href="assets/portfolio/photo-gallery.css">
-  <link rel="stylesheet" href="assets/portfolio/heading-band.css">
-  <link rel="stylesheet" href="assets/portfolio/heading-effects.css">
+  <link rel="stylesheet" href="assets/style.css?v=20261130-apps">
 </head>
-<body data-reversible-headings="threshold">
-  <div class="glass-light" aria-hidden="true"></div>
+<body>
   <a class="skip-link" href="#main">本文へ移動</a>
-
   <header class="site-header">
     <div class="header-inner">
-      <a class="site-title" href="#top">
-        <span lang="en">Naruhiro Mega</span>
-      </a>
-      <nav class="site-nav" aria-label="メインナビゲーション">
-        <a href="#publications">論文</a>
-        <a href="#awards">受賞</a>
-        <a href="#experience">経歴</a>
-        <a href="#skills">使用技術</a>
-        <a href="#apps">アプリ</a>
-        <a href="#contact">連絡先</a>
-      </nav>
-      <div class="language-switch" role="group" aria-label="表示言語" hidden>
-        <button type="button" data-language="ja" aria-pressed="true" lang="ja">日本語</button>
-        <button type="button" data-language="en" aria-pressed="false" lang="en">EN</button>
-      </div>
+      <a class="site-title" href="#top" lang="en" style="font-weight: 600">Naruhiro Mega</a>
+      <nav aria-label="メインナビゲーション"><a href="#publications">論文</a><a href="#awards">受賞</a><a href="#experience">経歴</a><a href="#skills">使用技術</a><a href="#apps">アプリ</a></nav>
     </div>
   </header>
-
   <main id="main" class="page-width" tabindex="-1">
-    <section class="compact-intro" id="top" aria-labelledby="intro-name" tabindex="-1">
-      <div class="compact-band">
-        <div class="compact-person">
-          <div class="compact-face">
-            <img src="assets/portrait.jpg" width="264" height="352" alt="妻鹿成紘の顔写真">
+    <section class="profile" id="top" aria-labelledby="profile-name" tabindex="-1">
+      <div class="profile-overview">
+        <div class="profile-heading">
+          <div class="profile-identity">
+            <h1 id="profile-name">妻鹿 成紘</h1>
+            <p class="name-en" lang="en">Naruhiro Mega</p>
           </div>
-          <div class="compact-copy">
-            <div class="profile-byline">
-              <h1 id="intro-name" lang="en">Naruhiro Mega</h1>
-              <p class="compact-identity"><span lang="ja">妻鹿 成紘</span></p>
-            </div>
-            <p class="profile-program"><span>中央大学大学院 理工学研究科</span> <span>精密工学専攻 博士課程前期課程</span></p>
-            <p class="profile-lab"><a href="https://sites.google.com/g.chuo-u.ac.jp/nakalab/"><span class="locale-ja" lang="ja">バイオメカトロニクス研究室<wbr><span class="lab-short">（中村研究室）</span></span><span class="locale-en" lang="en">Biomechatronics Laboratory (Nakamura Lab)</span><span aria-hidden="true"> ↗</span></a></p>
-          </div>
-          <p class="compact-note">ハプティクス、VR、遠隔操作に関心があり、力覚と振動触覚を組み合わせた感覚提示について研究しています。特に、振動の提示方法による硬さ・反発感・接触感の変化に着目しています。</p>
+          <figure class="profile-portrait"><img src="assets/portrait.jpg" alt="妻鹿成紘の顔写真" width="192" height="240"></figure>
+          <p class="affiliation">中央大学大学院<br><span class="affiliation-part">理工学研究科</span> <wbr><span class="affiliation-part">精密工学専攻</span><br>博士課程前期課程</p>
         </div>
-        <div class="conference-gallery" data-conference-carousel data-slideshow role="region" aria-label="学会での活動風景">
-          <div class="conference-track" id="conference-track" tabindex="0" aria-label="学会写真。左右の矢印キーまたはスワイプで切り替え">
-            <figure class="conference-slide photo-robo">
-              <a class="photo-paper-link" href="#robomech2026-title" aria-label="ROBOMECH 2026の発表詳細を見る" draggable="false">
-                <img src="assets/portfolio/robomech-2026.jpeg" width="768" height="1024" alt="ROBOMECH 2026でポスターを指しながら説明する妻鹿" draggable="false">
-              </a>
-              <figcaption><span class="conference-name" lang="en">ROBOMECH 2026</span></figcaption>
-            </figure>
-            <figure class="conference-slide photo-aim">
-              <a class="photo-paper-link" href="#aim2026-title" aria-label="IEEE/ASME AIM 2026の発表詳細を見る" draggable="false" tabindex="-1">
-                <img src="assets/portfolio/aim-2026.jpeg" width="1024" height="1024" alt="IEEE/ASME AIM 2026で客席に向けて発表する妻鹿" draggable="false">
-              </a>
-              <figcaption><span class="conference-name" lang="en">IEEE/ASME AIM 2026</span></figcaption>
-            </figure>
-            <figure class="conference-slide photo-smc">
-              <a class="photo-paper-link" href="#smc2026-title" aria-label="IEEE SMC 2026の発表詳細を見る" draggable="false" tabindex="-1">
-                <img src="assets/portfolio/smc-2026.jpeg" width="1024" height="472" alt="IEEE SMC 2026で登壇する妻鹿" draggable="false">
-              </a>
-              <figcaption><span class="conference-name" lang="en">IEEE SMC 2026</span></figcaption>
-            </figure>
-            <figure class="conference-slide photo-si">
-              <a class="photo-paper-link" href="#si2025-title" aria-label="SI2025の発表詳細を見る" draggable="false" tabindex="-1">
-                <img src="assets/portfolio/si-2025.jpeg" width="768" height="1024" alt="SI2025の発表ポスターの横に立つ妻鹿" draggable="false">
-              </a>
-              <figcaption><span class="conference-name" lang="en">SI2025</span></figcaption>
-            </figure>
-          </div>
-          <div class="slide-footer" hidden>
-            <a class="slide-caption" href="#robomech2026-title" lang="en" aria-hidden="true" tabindex="-1">ROBOMECH 2026</a>
-            <div class="slide-dots" role="group" aria-label="写真を選択">
-              <button type="button" class="slide-dot" data-slide-index="0" aria-controls="conference-track" aria-label="ROBOMECH 2026を表示" aria-current="true"></button>
-              <button type="button" class="slide-dot" data-slide-index="1" aria-controls="conference-track" aria-label="IEEE/ASME AIM 2026を表示"></button>
-              <button type="button" class="slide-dot" data-slide-index="2" aria-controls="conference-track" aria-label="IEEE SMC 2026を表示"></button>
-              <button type="button" class="slide-dot" data-slide-index="3" aria-controls="conference-track" aria-label="SI2025を表示"></button>
-            </div>
-            <button type="button" class="rotation-control" data-rotation aria-controls="conference-track" aria-label="自動再生を一時停止" title="自動再生を一時停止">
-              <svg class="icon-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg>
-              <svg class="icon-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.1v11.8L13 8z"/></svg>
-            </button>
-          </div>
-          <span class="photo-announcement" aria-live="polite" aria-atomic="true"></span>
+        <div class="profile-details">
+          <section class="profile-detail" aria-labelledby="lab-heading">
+            <h2 id="lab-heading">所属研究室</h2>
+            <p class="profile-detail-value"><a href="https://sites.google.com/g.chuo-u.ac.jp/nakalab/">バイオメカトロニクス研究室</a></p>
+          </section>
+          <section class="profile-detail" aria-labelledby="fields-heading">
+            <h2 id="fields-heading">研究分野</h2>
+            <ul class="profile-detail-value research-field-list"><li>ハプティクス</li><li>VR</li><li>遠隔操作</li></ul>
+          </section>
         </div>
+      </div>
+      <div class="profile-about">
+        <section class="profile-summary" aria-labelledby="about-heading">
+          <h2 id="about-heading">プロフィール</h2>
+          <p class="profile-intro"><span class="intro-clause"><span class="intro-phrase">ハプティクス、</span><wbr><span class="intro-phrase">VR、</span><wbr><span class="intro-phrase">遠隔操作に</span><wbr><span class="intro-phrase">関心があり、</span><wbr><span class="intro-phrase">力覚と振動触覚を</span><wbr><span class="intro-phrase">組み合わせた</span><wbr><span class="intro-phrase">感覚提示について</span><wbr><span class="intro-phrase">研究しています。</span></span><span class="intro-clause"><span class="intro-phrase">特に、</span><wbr><span class="intro-phrase">振動の提示方法による</span><wbr><span class="intro-phrase">硬さ・</span><wbr><span class="intro-phrase">反発感・</span><wbr><span class="intro-phrase">接触感の</span><wbr><span class="intro-phrase">変化に着目しています。</span></span></p>
+        </section>
       </div>
     </section>
 
     <section class="section publications-section" id="publications" aria-labelledby="publications-heading" tabindex="-1">
-      <div class="section-heading chapter-heading heading-band" data-scroll-beam>
-        <div class="beam-layout">
-        <div class="section-heading-main">
-          <h2 id="publications-heading">論文 <span lang="en">Publications</span></h2>
-        </div>
-        <p class="section-note">主な論文・学会発表（筆頭著者）</p>
-        </div>
-      </div>
-
-      <ol class="publications-list">
-        <li class="publication-item">
+      <div class="section-heading"><h2 id="publications-heading">論文 <span lang="en">Publications</span></h2><p>主な論文・学会発表（筆頭著者）</p></div>
+      <ol class="publications-list"><li class="publication-item">
           <article class="publication" aria-labelledby="si2026-title">
-            <figure class="publication-visual">
-              <div class="publication-plate">
-                <img src="assets/research/si2026.png" alt="仮想ばね押し込み時の振動提示と硬さ・反発感の概念図" width="922" height="331" loading="lazy" decoding="async">
-                <div class="publication-image-row" style="grid-template-columns:2.854251fr">
-                  <img src="assets/research/si2026-lma.png" alt="LMAを用いた力覚提示装置と、VCA・ロードセル・加速度センサを備えたハンドル" width="705" height="247" loading="lazy" decoding="async">
-                </div>
-              </div>
-              <figcaption class="image-credit">
-                <span class="image-credit-row"><span class="fig-tag" lang="en">FIG. 01</span><a href="#si2026-title">図・写真：本欄の研究（著者提供）</a></span>
-              </figcaption>
-            </figure>
+            <figure class="publication-visual"><img src="assets/research/si2026.png" alt="仮想ばね押し込み時の振動提示と硬さ・反発感の概念図" width="922" height="331" loading="lazy" decoding="async"><div class="publication-image-row" style="grid-template-columns:2.854251fr"><img src="assets/research/si2026-lma.png" alt="LMAを用いた力覚提示装置と、VCA・ロードセル・加速度センサを備えたハンドル" width="705" height="247" loading="lazy" decoding="async"></div><figcaption class="image-credit"><a href="#si2026-title">図・写真：本欄の研究（著者提供）</a></figcaption></figure>
             <div class="publication-text">
-              <p class="publication-meta"><span class="pub-year">2026</span><span class="pub-venue-pill" lang="en">SI2026</span></p>
+              <p class="publication-meta"><span>2026</span><span>SI2026</span></p>
               <h3 id="si2026-title" lang="ja">異なる仮想ばね剛性における変位依存型振動触覚刺激が剛性知覚に及ぼす影響</h3>
               <p class="authors" lang="ja"><strong>妻鹿 成紘</strong>，西濵 里英，中村 太郎</p>
               <p class="venue">第27回計測自動制御学会システムインテグレーション部門講演会<br><span>2026年12月開催予定</span></p>
               <p class="publication-summary"><span>押し込み量に応じて強まる振動を</span><wbr><span>仮想ばねに重ね、</span><wbr><span>振動による硬さ・反発感の変化が、</span><wbr><span>ばねの剛性によってどう異なるかを検証</span></p>
               <div class="publication-links"><a href="https://si2026.sice-si.org/" aria-label="SI2026：学会ページ">学会ページ</a></div>
             </div>
+            
           </article>
         </li>
-
-        <li class="publication-item">
+<li class="publication-item">
           <article class="publication publication--with-notice" aria-labelledby="smc2026-title">
-            <figure class="publication-visual" aria-describedby="smc2026-copyright">
-              <div class="publication-plate">
-                <img src="assets/research/smc2026.png" alt="スポンジ押し込み時の振動包絡と反力の概念図" width="903" height="307" loading="lazy" decoding="async">
-                <div class="publication-image-row" style="grid-template-columns:1.643505fr 2.060423fr">
-                  <img src="assets/research/smc2026-real.png" alt="HMDとトラッカーを装着し、振動提示装置のハンドルを押し引きする実験環境" width="544" height="331" loading="lazy" decoding="async">
-                  <img src="assets/research/smc2026-vr.png" alt="仮想ハンドル・仮想の手・動作インジケータを備えたVR実験環境" width="682" height="331" loading="lazy" decoding="async">
-                </div>
-              </div>
-              <figcaption class="image-credit">
-                <span class="image-credit-row"><span class="fig-tag" lang="en">FIG. 02</span><a href="#smc2026-title">図・写真：本欄の論文（著者提供）</a></span>
-                <span class="image-copyright">© 2026 IEEE · <a href="https://conferences.ieeeauthorcenter.ieee.org/author-ethics/guidelines-and-policies/post-publication-policies/" aria-label="IEEE SMC 2026の図・写真：利用条件">利用条件</a></span>
-              </figcaption>
-            </figure>
+            <figure class="publication-visual" aria-describedby="smc2026-copyright"><img src="assets/research/smc2026.png" alt="スポンジ押し込み時の振動包絡と反力の概念図" width="903" height="307" loading="lazy" decoding="async"><div class="publication-image-row" style="grid-template-columns:1.643505fr 2.060423fr"><img src="assets/research/smc2026-real.png" alt="HMDとトラッカーを装着し、振動提示装置のハンドルを押し引きする実験環境" width="544" height="331" loading="lazy" decoding="async"><img src="assets/research/smc2026-vr.png" alt="仮想ハンドル・仮想の手・動作インジケータを備えたVR実験環境" width="682" height="331" loading="lazy" decoding="async"></div><figcaption class="image-credit"><a href="#smc2026-title">図・写真：本欄の論文（著者提供）</a><span class="image-copyright">© 2026 IEEE · <a href="https://conferences.ieeeauthorcenter.ieee.org/author-ethics/guidelines-and-policies/post-publication-policies/" aria-label="IEEE SMC 2026の図・写真：利用条件">利用条件</a></span></figcaption></figure>
             <div class="publication-text">
-              <p class="publication-meta"><span class="pub-year">2026</span><span class="pub-venue-pill" lang="en">IEEE SMC 2026</span></p>
-              <h3 id="smc2026-title" tabindex="-1" lang="en">Effects of Vibrotactile Envelope Design on Force Perception during Active Arm Pressing Motion</h3>
+              <p class="publication-meta"><span>2026</span><span>IEEE SMC 2026</span></p>
+              <h3 id="smc2026-title" lang="en">Effects of Vibrotactile Envelope Design on Force Perception during Active Arm Pressing Motion</h3>
               <p class="authors" lang="en"><strong>Naruhiro Mega</strong>, Rie Nishihama, Taro Nakamura</p>
               <p class="venue">2026 IEEE International Conference on Systems, Man, and Cybernetics<br><span>2026年10月 · WeA7.2</span></p>
               <p class="publication-summary"><span>押し込み量と反力に連動する</span><wbr><span>振動を設計し、</span><wbr><span>物体の反力特性を変えずに、</span><wbr><span>腕で押し込む際の反発感を</span><wbr><span>高める可能性を示した</span></p>
-              <div class="publication-links">
-                <a href="https://ieeexplore.ieee.org/document/11789117" aria-label="IEEE SMC 2026：論文（IEEE Xplore）">論文（IEEE Xplore）</a>
-                <a href="https://www.ieeesmc2026.org/" aria-label="IEEE SMC 2026：学会ページ">学会ページ</a>
-              </div>
+              <div class="publication-links"><a href="https://ieeexplore.ieee.org/document/11789117" aria-label="IEEE SMC 2026：論文（IEEE Xplore）">論文（IEEE Xplore）</a><a href="https://www.ieeesmc2026.org/" aria-label="IEEE SMC 2026：学会ページ">学会ページ</a></div>
             </div>
             <p class="publication-copyright-notice" id="smc2026-copyright" lang="en">© 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.</p>
           </article>
         </li>
-
-        <li class="publication-item">
+<li class="publication-item">
           <article class="publication publication--with-notice" aria-labelledby="aim2026-title">
-            <figure class="publication-visual" aria-describedby="aim2026-copyright">
-              <div class="publication-plate">
-                <img src="assets/research/aim2026.png" alt="仮想研磨中の非接触・接触状態と力覚・振動提示の実験写真" width="1057" height="460" loading="lazy" decoding="async">
-              </div>
-              <figcaption class="image-credit">
-                <span class="image-credit-row"><span class="fig-tag" lang="en">FIG. 03</span><a href="#aim2026-title">図：本欄の論文（著者提供）</a></span>
-                <span class="image-copyright">© 2026 IEEE · <a href="https://conferences.ieeeauthorcenter.ieee.org/author-ethics/guidelines-and-policies/post-publication-policies/" aria-label="IEEE/ASME AIM 2026の図・写真：利用条件">利用条件</a></span>
-              </figcaption>
-            </figure>
+            <figure class="publication-visual" aria-describedby="aim2026-copyright"><img src="assets/research/aim2026.png" alt="仮想研磨中の非接触・接触状態と力覚・振動提示の実験写真" width="1057" height="460" loading="lazy" decoding="async"><figcaption class="image-credit"><a href="#aim2026-title">図：本欄の論文（著者提供）</a><span class="image-copyright">© 2026 IEEE · <a href="https://conferences.ieeeauthorcenter.ieee.org/author-ethics/guidelines-and-policies/post-publication-policies/" aria-label="IEEE/ASME AIM 2026の図・写真：利用条件">利用条件</a></span></figcaption></figure>
             <div class="publication-text">
-              <p class="publication-meta"><span class="pub-year">2026</span><span class="pub-venue-pill" lang="en">IEEE/ASME AIM 2026</span></p>
-              <h3 id="aim2026-title" tabindex="-1" lang="en">Enhancing Contact Transition Perception in Virtual Polishing via Multimodal Haptics</h3>
+              <p class="publication-meta"><span>2026</span><span>IEEE/ASME AIM 2026</span></p>
+              <h3 id="aim2026-title" lang="en">Enhancing Contact Transition Perception in Virtual Polishing via Multimodal Haptics</h3>
               <p class="authors" lang="en"><strong>Naruhiro Mega</strong>, Natsuki Hayami, Amane Tamada, Rie Nishihama, Takako Yoshida, Manabu Okui, Taro Nakamura</p>
               <p class="venue">2026 IEEE/ASME International Conference on Advanced Intelligent Mechatronics<br><span>2026年7月</span></p>
               <p class="publication-summary"><span>意匠研磨の遠隔操作に向け、</span><wbr><span>接触に関わる振動成分を強調し、</span><wbr><span>力覚を伴う能動動作でも</span><wbr><span>接触の明確さが向上することを示した</span></p>
-              <div class="publication-links">
-                <a href="https://ieeexplore.ieee.org/abstract/document/11658271/" aria-label="IEEE/ASME AIM 2026：論文（IEEE Xplore）">論文（IEEE Xplore）</a>
-                <a href="https://aim2026.com/technical_program.php" aria-label="IEEE/ASME AIM 2026：公式プログラム">公式プログラム</a>
-                <a href="https://aim2026.com/" aria-label="IEEE/ASME AIM 2026：学会ページ">学会ページ</a>
-              </div>
+              <div class="publication-links"><a href="https://ieeexplore.ieee.org/abstract/document/11658271/" aria-label="IEEE/ASME AIM 2026：論文（IEEE Xplore）">論文（IEEE Xplore）</a><a href="https://aim2026.com/technical_program.php" aria-label="IEEE/ASME AIM 2026：公式プログラム">公式プログラム</a><a href="https://aim2026.com/" aria-label="IEEE/ASME AIM 2026：学会ページ">学会ページ</a></div>
             </div>
             <p class="publication-copyright-notice" id="aim2026-copyright" lang="en">© 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.</p>
           </article>
         </li>
-
-        <li class="publication-item">
+<li class="publication-item">
           <article class="publication" aria-labelledby="robomech2026-title">
-            <figure class="publication-visual">
-              <div class="publication-plate">
-                <img src="assets/research/robomech2026.png" alt="装着型力覚・振動提示装置と仮想研磨面への非接触・接触状態を示す図" width="1053" height="345" loading="lazy" decoding="async">
-              </div>
-              <figcaption class="image-credit">
-                <span class="image-credit-row"><span class="fig-tag" lang="en">FIG. 04</span><a href="#robomech2026-title">図：本欄の論文（著者提供）</a></span>
-              </figcaption>
-            </figure>
+            <figure class="publication-visual"><img src="assets/research/robomech2026.png" alt="装着型力覚・振動提示装置と仮想研磨面への非接触・接触状態を示す図" width="1053" height="345" loading="lazy" decoding="async"><figcaption class="image-credit"><a href="#robomech2026-title">図：本欄の論文（著者提供）</a></figcaption></figure>
             <div class="publication-text">
-              <p class="publication-meta"><span class="pub-year">2026</span><span class="pub-venue-pill" lang="en">ROBOMECH2026</span></p>
-              <h3 id="robomech2026-title" tabindex="-1" lang="ja">周波数整形した振動触覚と力覚提示による研磨の接触遷移知覚提示システム</h3>
+              <p class="publication-meta"><span>2026</span><span>ROBOMECH2026</span></p>
+              <h3 id="robomech2026-title" lang="ja">周波数整形した振動触覚と力覚提示による研磨の接触遷移知覚提示システム</h3>
               <p class="authors" lang="ja"><strong>妻鹿 成紘</strong>，早見 夏樹，玉田 遍，西濵 里英，奥井 学，葭田 貴子，中村 太郎</p>
               <p class="venue">ロボティクス・メカトロニクス講演会2026<br><span>2026年6月 · 2P1-X02</span></p>
               <p class="publication-summary"><span>意匠研磨の遠隔操作に向け、</span><wbr><span>周波数整形した振動と力覚を</span><wbr><span>組み合わせて、</span><wbr><span>研磨面への接触の変化を伝える</span><wbr><span>提示システムを検討</span></p>
-              <div class="publication-links">
-                <a href="https://robomech.org/2026/wp-content/uploads/2026/06/%E5%85%AC%E9%96%8B%E7%94%A8PG%E6%9A%AB%E5%AE%9A%E7%89%882026-0611.pdf" aria-label="ROBOMECH2026：公式プログラム（PDF）">公式プログラム（PDF）</a>
-                <a href="https://robomech.org/2026/" aria-label="ROBOMECH2026：学会ページ">学会ページ</a>
-              </div>
+              <div class="publication-links"><a href="https://robomech.org/2026/wp-content/uploads/2026/06/%E5%85%AC%E9%96%8B%E7%94%A8PG%E6%9A%AB%E5%AE%9A%E7%89%882026-0611.pdf" aria-label="ROBOMECH2026：公式プログラム（PDF）">公式プログラム（PDF）</a><a href="https://robomech.org/2026/" aria-label="ROBOMECH2026：学会ページ">学会ページ</a></div>
             </div>
+            
           </article>
         </li>
-
-        <li class="publication-item">
+<li class="publication-item">
           <article class="publication" aria-labelledby="si2025-title">
-            <figure class="publication-visual">
-              <div class="publication-plate">
-                <img src="assets/research/si2025.png" alt="力覚・振動触覚・視覚の提示装置と筋活動計測を組み合わせた実験環境" width="832" height="394" loading="lazy" decoding="async">
-              </div>
-              <figcaption class="image-credit">
-                <span class="image-credit-row"><span class="fig-tag" lang="en">FIG. 05</span><a href="#si2025-title">図：本欄の論文（著者提供）</a></span>
-              </figcaption>
-            </figure>
+            <figure class="publication-visual"><img src="assets/research/si2025.png" alt="力覚・振動触覚・視覚の提示装置と筋活動計測を組み合わせた実験環境" width="832" height="394" loading="lazy" decoding="async"><figcaption class="image-credit"><a href="#si2025-title">図：本欄の論文（著者提供）</a></figcaption></figure>
             <div class="publication-text">
-              <p class="publication-meta"><span class="pub-year">2025</span><span class="pub-venue-pill" lang="en">SI2025</span></p>
-              <h3 id="si2025-title" tabindex="-1" lang="ja">振動触覚刺激が力覚知覚に及ぼす影響の検証：実物体とのインタラクションにおける実験的検討</h3>
+              <p class="publication-meta"><span>2025</span><span>SI2025</span></p>
+              <h3 id="si2025-title" lang="ja">振動触覚刺激が力覚知覚に及ぼす影響の検証：実物体とのインタラクションにおける実験的検討</h3>
               <p class="authors" lang="ja"><strong>妻鹿 成紘</strong>，早見 夏樹，澤橋 龍之介，西濵 里英，中村 太郎</p>
               <p class="venue">第26回計測自動制御学会システムインテグレーション部門講演会<br><span>2025年12月 · 1E1-23</span></p>
               <p class="publication-summary"><span>腕全体で同じ物体を押し込む際、</span><wbr><span>手に加える振動の周波数によって</span><wbr><span>硬さ・やわらかさの知覚が</span><wbr><span>変わることを確認</span></p>
-              <div class="publication-links">
-                <a href="https://sice-si.org/si2025/assets/pdf/programs/251209_detailed_program.pdf#page=5" aria-label="SI2025：公式プログラム（PDF）">公式プログラム（PDF）</a>
-                <a href="https://sice-si.org/si2025/" aria-label="SI2025：学会ページ">学会ページ</a>
-                <a href="https://sice-si.org/si2025/excellent_speaker.php" aria-label="SI2025：受賞情報">受賞情報</a>
-              </div>
+              <div class="publication-links"><a href="https://sice-si.org/si2025/assets/pdf/programs/251209_detailed_program.pdf#page=5" aria-label="SI2025：公式プログラム（PDF）">公式プログラム（PDF）</a><a href="https://sice-si.org/si2025/" aria-label="SI2025：学会ページ">学会ページ</a><a href="https://sice-si.org/si2025/excellent_speaker.php" aria-label="SI2025：受賞情報">受賞情報</a></div>
             </div>
+            
+          </article>
+        </li></ol>
+      
+      <div class="coauthored-group"><h3>共著論文</h3><ol class="coauthored-list"><li class="coauthored-item">
+          <span class="year">2026</span>
+          <article aria-labelledby="si2026-ooi-coauthor-title">
+            <h4 id="si2026-ooi-coauthor-title" lang="ja">意匠研磨時の力触覚を提示する外骨格型教示システムの開発</h4>
+            <p class="authors" lang="ja">大井 敬斗，<strong>妻鹿 成紘</strong>，玉田 遍，西濵 里英，奥井 学，中村 太郎</p>
+            <p class="venue">第27回計測自動制御学会システムインテグレーション部門講演会<br>2026年12月開催予定</p>
+            <div class="publication-links"><a href="https://si2026.sice-si.org/" aria-label="SI2026：学会ページ">学会ページ</a></div>
           </article>
         </li>
-      </ol>
-
-      <details class="coauthored-disclosure" id="coauthored">
-        <summary class="chapter-heading heading-band" data-scroll-beam>
-          <h3 class="beam-layout" id="coauthored-heading">
-            <span><span class="locale-ja" lang="ja">共著論文（4件）</span><span class="locale-en" lang="en">Co-authored papers (4)</span></span>
-            <svg class="disclosure-sign" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2"/><path class="sign-vertical" d="M9 2v14" stroke="currentColor" stroke-width="2"/></svg>
-          </h3>
-        </summary>
-        <ol class="coauthored-list">
-          <li class="coauthored-item">
-            <span class="year">2026</span>
-            <article aria-labelledby="si2026-ooi-coauthor-title">
-              <h4 id="si2026-ooi-coauthor-title" lang="ja">意匠研磨時の力触覚を提示する外骨格型教示システムの開発</h4>
-              <p class="authors" lang="ja">大井 敬斗，<strong>妻鹿 成紘</strong>，玉田 遍，西濵 里英，奥井 学，中村 太郎</p>
-              <p class="venue">第27回計測自動制御学会システムインテグレーション部門講演会<br>2026年12月開催予定</p>
-              <div class="publication-links"><a href="https://si2026.sice-si.org/" aria-label="SI2026：学会ページ">学会ページ</a></div>
-            </article>
-          </li>
-          <li class="coauthored-item">
-            <span class="year">2026</span>
-            <article aria-labelledby="sii2026-coauthor-title">
-              <h4 id="sii2026-coauthor-title" lang="en">Vibrotactile Feedback Enhancement for Polishing Tasks: A Perceptual Study of Signal Deformation Strategies</h4>
-              <p class="authors" lang="en">Amane Tamada, Shogo Sakairi, Natsuki Hayami, <strong>Naruhiro Mega</strong>, Rie Nishihama, Takako Yoshida, Taro Nakamura, Manabu Okui</p>
-              <p class="venue">2026 IEEE/SICE International Symposium on System Integration (SII)<br>2026年1月・pp. 109–115</p>
-              <div class="publication-links">
-                <a href="https://doi.org/10.1109/SII64115.2026.11404669" aria-label="IEEE/SICE SII 2026：論文（DOI）">論文（DOI）</a>
-                <a href="https://sii2026.sice-si.org/" aria-label="IEEE/SICE SII 2026：学会ページ">学会ページ</a>
-              </div>
-            </article>
-          </li>
-          <li class="coauthored-item">
-            <span class="year">2025</span>
-            <article aria-labelledby="si2025-hayami-coauthor-title">
-              <h4 id="si2025-hayami-coauthor-title" lang="ja">上肢力覚提示装置を用いた仮想研磨作業支援システムの構築</h4>
-              <p class="authors" lang="ja">早見 夏樹，澤橋 龍之介，<strong>妻鹿 成紘</strong>，玉田 遍，奥井 学，葭田 貴子，辻 俊明，西濵 里英，中村 太郎</p>
-              <p class="venue">第26回計測自動制御学会システムインテグレーション部門講演会<br>2025年12月・1E5-08</p>
-              <div class="publication-links">
-                <a href="https://sice-si.org/si2025/assets/pdf/programs/251209_detailed_program.pdf#page=25" aria-label="SI2025：公式プログラム（PDF）">公式プログラム（PDF）</a>
-                <a href="https://sice-si.org/si2025/" aria-label="SI2025：学会ページ">学会ページ</a>
-              </div>
-            </article>
-          </li>
-          <li class="coauthored-item">
-            <span class="year">2025</span>
-            <article aria-labelledby="si2025-tamada-coauthor-title">
-              <h4 id="si2025-tamada-coauthor-title" lang="ja">研磨動作の特性に基づいた振動触覚デフォルメ手法の初期検討</h4>
-              <p class="authors" lang="ja">玉田 遍，坂入 省吾，早見 夏樹，<strong>妻鹿 成紘</strong>，西濵 里英，葭田 貴子，中村 太郎，奥井 学</p>
-              <p class="venue">第26回計測自動制御学会システムインテグレーション部門講演会<br>2025年12月・3E5-05</p>
-              <div class="publication-links">
-                <a href="https://sice-si.org/si2025/assets/pdf/programs/251209_detailed_program.pdf#page=85" aria-label="SI2025：公式プログラム（PDF）">公式プログラム（PDF）</a>
-                <a href="https://sice-si.org/si2025/" aria-label="SI2025：学会ページ">学会ページ</a>
-                <a href="https://www.chuo-u.ac.jp/academics/faculties/advanced/departments/precision_mecha/news/2026/02/84689/" aria-label="SI2025：受賞記事（中央大学）">受賞記事（中央大学）</a>
-              </div>
-            </article>
-          </li>
-        </ol>
-      </details>
+<li class="coauthored-item">
+          <span class="year">2026</span>
+          <article aria-labelledby="sii2026-coauthor-title">
+            <h4 id="sii2026-coauthor-title" lang="en">Vibrotactile Feedback Enhancement for Polishing Tasks: A Perceptual Study of Signal Deformation Strategies</h4>
+            <p class="authors" lang="en">Amane Tamada, Shogo Sakairi, Natsuki Hayami, <strong>Naruhiro Mega</strong>, Rie Nishihama, Takako Yoshida, Taro Nakamura, Manabu Okui</p>
+            <p class="venue">2026 IEEE/SICE International Symposium on System Integration (SII)<br>2026年1月・pp. 109–115</p>
+            <div class="publication-links"><a href="https://doi.org/10.1109/SII64115.2026.11404669" aria-label="IEEE/SICE SII 2026：論文（DOI）">論文（DOI）</a><a href="https://sii2026.sice-si.org/" aria-label="IEEE/SICE SII 2026：学会ページ">学会ページ</a></div>
+          </article>
+        </li>
+<li class="coauthored-item">
+          <span class="year">2025</span>
+          <article aria-labelledby="si2025-hayami-coauthor-title">
+            <h4 id="si2025-hayami-coauthor-title" lang="ja">上肢力覚提示装置を用いた仮想研磨作業支援システムの構築</h4>
+            <p class="authors" lang="ja">早見 夏樹，澤橋 龍之介，<strong>妻鹿 成紘</strong>，玉田 遍，奥井 学，葭田 貴子，辻 俊明，西濵 里英，中村 太郎</p>
+            <p class="venue">第26回計測自動制御学会システムインテグレーション部門講演会<br>2025年12月・1E5-08</p>
+            <div class="publication-links"><a href="https://sice-si.org/si2025/assets/pdf/programs/251209_detailed_program.pdf#page=25" aria-label="SI2025：公式プログラム（PDF）">公式プログラム（PDF）</a><a href="https://sice-si.org/si2025/" aria-label="SI2025：学会ページ">学会ページ</a></div>
+          </article>
+        </li>
+<li class="coauthored-item">
+          <span class="year">2025</span>
+          <article aria-labelledby="si2025-tamada-coauthor-title">
+            <h4 id="si2025-tamada-coauthor-title" lang="ja">研磨動作の特性に基づいた振動触覚デフォルメ手法の初期検討</h4>
+            <p class="authors" lang="ja">玉田 遍，坂入 省吾，早見 夏樹，<strong>妻鹿 成紘</strong>，西濵 里英，葭田 貴子，中村 太郎，奥井 学</p>
+            <p class="venue">第26回計測自動制御学会システムインテグレーション部門講演会<br>2025年12月・3E5-05</p>
+            <div class="publication-links"><a href="https://sice-si.org/si2025/assets/pdf/programs/251209_detailed_program.pdf#page=85" aria-label="SI2025：公式プログラム（PDF）">公式プログラム（PDF）</a><a href="https://sice-si.org/si2025/" aria-label="SI2025：学会ページ">学会ページ</a><a href="https://www.chuo-u.ac.jp/academics/faculties/advanced/departments/precision_mecha/news/2026/02/84689/" aria-label="SI2025：受賞記事（中央大学）">受賞記事（中央大学）</a></div>
+          </article>
+        </li></ol></div>
     </section>
 
     <section class="section" id="awards" aria-labelledby="awards-heading" tabindex="-1">
-      <div class="section-heading chapter-heading heading-band" data-scroll-beam>
-        <div class="beam-layout">
-        <div class="section-heading-main">
-          <h2 id="awards-heading">受賞 <span lang="en">Awards</span></h2>
-        </div>
-        <p class="section-note">受賞・奨学金・研究助成</p>
-        </div>
-      </div>
-      <ul class="awards-list">
-        <li class="award-row">
+      <div class="section-heading"><h2 id="awards-heading">受賞 <span lang="en">Awards</span></h2><p>受賞・奨学金・研究助成</p></div>
+      <ul class="awards-list"><li class="award-row">
           <span class="year">2026</span>
-          <div class="award-content">
-            <h3>IEEE SMC 2026 Student Travel Grant</h3>
-            <p>IEEE Systems, Man, and Cybernetics Society</p>
-            <p class="award-note">IEEE SMC 2026への参加に対する渡航助成</p>
-          </div>
-          <div class="award-link">
-            <a href="https://www.chuo-u.ac.jp/english/news/2026/10/88980/" aria-label="IEEE SMC 2026 Student Travel Grant：大学公式記事">大学公式記事 ↗</a>
-          </div>
+          <div class="award-content"><h3>IEEE SMC 2026 Student Travel Grant</h3><p>IEEE Systems, Man, and Cybernetics Society</p><p class="award-note">IEEE SMC 2026への参加に対する渡航助成</p></div>
+          <div class="award-link"><a href="https://www.chuo-u.ac.jp/english/news/2026/10/88980/" aria-label="IEEE SMC 2026 Student Travel Grant：大学公式記事">大学公式記事</a></div>
         </li>
-        <li class="award-row">
+<li class="award-row">
           <span class="year">2026</span>
-          <div class="award-content">
-            <h3>武藤栄次賞 優秀学生賞</h3>
-            <p>公益社団法人 日本設計工学会</p>
-            <p class="award-note">各学科・コースの卒業生・修了生から、最優秀な学生1名を表彰</p>
-          </div>
-          <div class="award-link">
-            <a href="https://jsde.or.jp/wp/studentaward-2025/" aria-label="武藤栄次賞 優秀学生賞：受賞者一覧">受賞者一覧 ↗</a>
-            <a href="assets/awards/muto-eiji-2026.pdf" target="_blank" rel="noopener" data-certificate="assets/awards/muto-eiji-2026.pdf" aria-label="武藤栄次賞 優秀学生賞：賞状を見る（PDF、新しいタブで開く）">賞状を見る（PDF）</a>
-          </div>
+          <div class="award-content"><h3>武藤栄次賞 優秀学生賞</h3><p>公益社団法人 日本設計工学会</p><p class="award-note">各学科・コースの卒業生・修了生から、最優秀な学生1名を表彰</p></div>
+          <div class="award-link"><a href="https://jsde.or.jp/wp/studentaward-2025/" aria-label="武藤栄次賞 優秀学生賞：受賞者一覧">受賞者一覧</a><a href="assets/awards/muto-eiji-2026.pdf" target="_blank" rel="noopener" data-certificate="assets/awards/muto-eiji-2026.pdf" aria-label="武藤栄次賞 優秀学生賞：賞状を見る（PDF、新しいタブで開く）">賞状を見る（PDF）</a></div>
         </li>
-        <li class="award-row">
+<li class="award-row">
           <span class="year">2026</span>
-          <div class="award-content">
-            <h3>中央大学 理工学部 精密機械工学科 同窓会賞</h3>
-            <p>中央大学 理工学部 精密機械工学科同窓会</p>
-            <p class="award-note">学科の名声向上に大きく貢献した学生を表彰</p>
-          </div>
-          <div class="award-link">
-            <a href="https://sites.google.com/g.chuo-u.ac.jp/mechalumni/%E8%A1%A8%E5%BD%B0%E6%B4%BB%E5%8B%95?authuser=0" aria-label="中央大学 理工学部 精密機械工学科 同窓会賞：同窓会の表彰活動">同窓会の表彰活動 ↗</a>
-            <a href="assets/awards/alumni-2026.pdf" target="_blank" rel="noopener" data-certificate="assets/awards/alumni-2026.pdf" aria-label="中央大学 理工学部 精密機械工学科 同窓会賞：賞状を見る（PDF、新しいタブで開く）">賞状を見る（PDF）</a>
-          </div>
+          <div class="award-content"><h3>中央大学 理工学部 精密機械工学科 同窓会賞</h3><p>中央大学 理工学部 精密機械工学科同窓会</p><p class="award-note">学科の名声向上に大きく貢献した学生を表彰</p></div>
+          <div class="award-link"><a href="https://sites.google.com/g.chuo-u.ac.jp/mechalumni/%E8%A1%A8%E5%BD%B0%E6%B4%BB%E5%8B%95?authuser=0" aria-label="中央大学 理工学部 精密機械工学科 同窓会賞：同窓会の表彰活動">同窓会の表彰活動</a><a href="assets/awards/alumni-2026.pdf" target="_blank" rel="noopener" data-certificate="assets/awards/alumni-2026.pdf" aria-label="中央大学 理工学部 精密機械工学科 同窓会賞：賞状を見る（PDF、新しいタブで開く）">賞状を見る（PDF）</a></div>
         </li>
-        <li class="award-row">
+<li class="award-row">
           <span class="year">2026</span>
-          <div class="award-content">
-            <h3>SI2025 優秀講演賞</h3>
-            <p>公益社団法人 計測自動制御学会 システムインテグレーション部門</p>
-            <p class="award-note">振動触覚刺激が力覚知覚に及ぼす影響の検証（1E1-23）</p>
-          </div>
-          <div class="award-link">
-            <a href="https://www.chuo-u.ac.jp/academics/faculties/advanced/departments/precision_mecha/news/2026/02/88053/" aria-label="SI2025 優秀講演賞：大学公式記事">大学公式記事 ↗</a>
-            <a href="https://sice-si.org/si2025/excellent_speaker.php" aria-label="SI2025 優秀講演賞：受賞者一覧">受賞者一覧 ↗</a>
-            <a href="assets/awards/si2025-excellent-presentation.pdf" target="_blank" rel="noopener" data-certificate="assets/awards/si2025-excellent-presentation.pdf" aria-label="SI2025 優秀講演賞：賞状を見る（PDF、新しいタブで開く）">賞状を見る（PDF）</a>
-          </div>
+          <div class="award-content"><h3>SI2025 優秀講演賞</h3><p>公益社団法人 計測自動制御学会 システムインテグレーション部門</p><p class="award-note">振動触覚刺激が力覚知覚に及ぼす影響の検証（1E1-23）</p></div>
+          <div class="award-link"><a href="https://www.chuo-u.ac.jp/academics/faculties/advanced/departments/precision_mecha/news/2026/02/88053/" aria-label="SI2025 優秀講演賞：大学公式記事">大学公式記事</a><a href="https://sice-si.org/si2025/excellent_speaker.php" aria-label="SI2025 優秀講演賞：受賞者一覧">受賞者一覧</a><a href="assets/awards/si2025-excellent-presentation.pdf" target="_blank" rel="noopener" data-certificate="assets/awards/si2025-excellent-presentation.pdf" aria-label="SI2025 優秀講演賞：賞状を見る（PDF、新しいタブで開く）">賞状を見る（PDF）</a></div>
         </li>
-        <li class="award-row">
+<li class="award-row">
           <span class="year">2025</span>
-          <div class="award-content">
-            <h3>中央大学 学部長給付奨学生</h3>
-            <p>中央大学</p>
-            <p class="award-note">学力・人物ともに特に優れ、大学全体を活性化する人材として期待される学生への給付奨学金</p>
-          </div>
-          <div class="award-link">
-            <a href="https://www.chuo-u.ac.jp/uploads/2026/01/academics_faculties_science_fees_schol_scholarship_01.pdf" aria-label="中央大学 学部長給付奨学生：詳細（PDF）">詳細（PDF） ↗</a>
-            <a href="assets/awards/dean-scholarship-2025.pdf" target="_blank" rel="noopener" data-certificate="assets/awards/dean-scholarship-2025.pdf" aria-label="中央大学 学部長給付奨学生：授与書を見る（PDF、新しいタブで開く）">授与書を見る（PDF）</a>
-          </div>
-        </li>
-      </ul>
+          <div class="award-content"><h3>中央大学 学部長給付奨学生</h3><p>中央大学</p><p class="award-note">学力・人物ともに特に優れ、大学全体を活性化する人材として期待される学生への給付奨学金</p></div>
+          <div class="award-link"><a href="https://www.chuo-u.ac.jp/uploads/2026/01/academics_faculties_science_fees_schol_scholarship_01.pdf" aria-label="中央大学 学部長給付奨学生：詳細（PDF）">詳細（PDF）</a><a href="assets/awards/dean-scholarship-2025.pdf" target="_blank" rel="noopener" data-certificate="assets/awards/dean-scholarship-2025.pdf" aria-label="中央大学 学部長給付奨学生：授与書を見る（PDF、新しいタブで開く）">授与書を見る（PDF）</a></div>
+        </li></ul>
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-heading" tabindex="-1">
-      <div class="section-heading chapter-heading heading-band" data-scroll-beam>
-        <div class="beam-layout">
-        <div class="section-heading-main">
-          <h2 id="experience-heading">経歴 <span lang="en">Experience</span></h2>
-        </div>
-        </div>
-      </div>
-
-      <div class="experience-group">
-        <h3 class="group-heading"><span>学歴</span>EDUCATION</h3>
-        <ol class="experience-list">
-          <li class="experience-row">
-            <p class="period">2026.04 — 現在</p>
-            <div>
-              <h4>中央大学大学院</h4>
-              <p>理工学研究科 精密工学専攻 博士課程前期課程</p>
-              <p>バイオメカトロニクス研究室 · 2028年3月修了見込み</p>
-            </div>
-          </li>
-          <li class="experience-row">
-            <p class="period">2022.04 — 2026.03</p>
-            <div>
-              <h4>中央大学</h4>
-              <p>理工学部 精密機械工学科 卒業</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-
-      <div class="experience-group qualifications-group">
-        <h3 class="group-heading"><span>語学・資格</span>QUALIFICATIONS</h3>
-        <ul class="qualifications-list">
-          <li class="qualification-row">
-            <p>TOEIC Listening &amp; Reading Test <strong>800点</strong></p>
-            <time datetime="2024-06">2024年6月</time>
-          </li>
-        </ul>
-      </div>
-    </section>
+      <div class="section-heading"><h2 id="experience-heading">経歴 <span lang="en">Experience</span></h2></div>
+      <div class="experience-group"><h3 class="group-heading">学歴</h3><ol class="experience-list"><li class="experience-row"><p class="period">2026.04 — 現在</p><div><h4>中央大学大学院</h4><p>理工学研究科 精密工学専攻 博士課程前期課程</p><p>バイオメカトロニクス研究室 · 2028年3月修了見込み</p></div></li>
+<li class="experience-row"><p class="period">2022.04 — 2026.03</p><div><h4>中央大学</h4><p>理工学部 精密機械工学科 卒業</p></div></li></ol></div>
+      
+      <div class="experience-group qualifications-group"><h3 class="group-heading">語学・資格</h3><ul class="qualifications-list"><li class="qualification-row"><p>TOEIC Listening &amp; Reading Test <strong>800点</strong></p><time datetime="2024-06">2024年6月</time></li></ul></div>
+      </section>
 
     <section class="section" id="skills" aria-labelledby="skills-heading" tabindex="-1">
-      <div class="section-heading chapter-heading heading-band" data-scroll-beam>
-        <div class="beam-layout">
-        <div class="section-heading-main">
-          <h2 id="skills-heading">使用技術 <span lang="en">Skills</span></h2>
-        </div>
-        <p class="section-note">リンクからコード・製作資料を閲覧できます。</p>
-        </div>
-      </div>
-
-      <ul class="skills-grid">
-        <li class="skill-cell">
-          <a class="skill-card" href="code/unity.html" aria-label="Unity / C#のコードを見る">
-            <div class="skill-card-head">
-              <span class="skill-num">01</span>
-              <span class="skill-tag" lang="en">CODE &amp; DEMO ↗</span>
-            </div>
-            <p class="skill-tools">Unity / C#</p>
-            <p class="skill-detail"><span>VR実験環境構築</span></p>
-          </a>
-        </li>
-        <li class="skill-cell">
-          <a class="skill-card" href="code/udp-app.html" aria-label="Pythonで開発した実験コントロールを見る">
-            <div class="skill-card-head">
-              <span class="skill-num">02</span>
-              <span class="skill-tag" lang="en">APP ↗</span>
-            </div>
-            <p class="skill-tools">Python</p>
-            <p class="skill-detail"><span>UnityとdSPACEの実験通信アプリ（UDP / TCP）</span></p>
-          </a>
-        </li>
-        <li class="skill-cell">
-          <a class="skill-card" href="code/r.html" aria-label="Rのコードを見る">
-            <div class="skill-card-head">
-              <span class="skill-num">03</span>
-              <span class="skill-tag" lang="en">CODE ↗</span>
-            </div>
-            <p class="skill-tools">R</p>
-            <p class="skill-detail"><span>LMMによる統計解析</span></p>
-          </a>
-        </li>
-        <li class="skill-cell">
-          <a class="skill-card" href="code/arduino.html" aria-label="Arduino / C++のコード・製作資料を見る">
-            <div class="skill-card-head">
-              <span class="skill-num">04</span>
-              <span class="skill-tag" lang="en">CODE &amp; BUILD ↗</span>
-            </div>
-            <p class="skill-tools">Arduino / C++</p>
-            <p class="skill-detail"><span>振動提示デモ機・</span><wbr><span>体重計製作</span></p>
-          </a>
-        </li>
-        <li class="skill-cell">
-          <div class="skill-card">
-            <div class="skill-card-head">
-              <span class="skill-num">05</span>
-              <span class="skill-tag" lang="en">CONTROL</span>
-            </div>
-            <p class="skill-tools">MATLAB / Simulink</p>
-            <p class="skill-detail"><span>装置制御・</span><wbr><span>計測</span></p>
-          </div>
-        </li>
-        <li class="skill-cell">
-          <div class="skill-card">
-            <div class="skill-card-head">
-              <span class="skill-num">06</span>
-              <span class="skill-tag" lang="en">SENSING</span>
-            </div>
-            <p class="skill-tools">VIVE Tracker / 筋電センサ</p>
-            <p class="skill-detail"><span>位置姿勢・</span><wbr><span>筋活動計測</span></p>
-          </div>
-        </li>
-        <li class="skill-cell">
-          <div class="skill-card">
-            <div class="skill-card-head">
-              <span class="skill-num">07</span>
-              <span class="skill-tag" lang="en">ACTUATION</span>
-            </div>
-            <p class="skill-tools">VCA / LMA</p>
-            <p class="skill-detail"><span>力覚・</span><wbr><span>触覚提示</span></p>
-          </div>
-        </li>
-        <li class="skill-cell">
-          <a class="skill-card" href="code/cad.html" aria-label="Autodesk Fusion / 3Dプリンタの設計データを見る">
-            <div class="skill-card-head">
-              <span class="skill-num">08</span>
-              <span class="skill-tag" lang="en">CAD &amp; STL ↗</span>
-            </div>
-            <p class="skill-tools">Autodesk Fusion / 3Dプリンタ</p>
-            <p class="skill-detail"><span>部品設計・</span><wbr><span>製作</span></p>
-          </a>
-        </li>
-      </ul>
+      <div class="section-heading"><h2 id="skills-heading">使用技術 <span lang="en">Skills</span></h2><p>リンクからコード・製作資料を閲覧できます。</p></div>
+      <dl class="skills-list"><div class="skill-entry"><dt class="skill-tools"><a class="skill-link" href="code/unity.html" aria-label="Unity / C#のコードを見る">Unity / C#</a></dt><dd class="skill-detail"><span>VR実験環境構築</span></dd></div>
+<div class="skill-entry"><dt class="skill-tools"><a class="skill-link" href="code/python.html" aria-label="Pythonのコードを見る">Python</a></dt><dd class="skill-detail"><span>データ処理（NumPy / pandas）・</span><wbr><span>動画のフレーム抽出（OpenCV）・</span><wbr><span>TCP通信</span></dd></div>
+<div class="skill-entry"><dt class="skill-tools"><a class="skill-link" href="code/r.html" aria-label="Rのコードを見る">R</a></dt><dd class="skill-detail"><span>LMMによる統計解析</span></dd></div>
+<div class="skill-entry"><dt class="skill-tools"><a class="skill-link" href="code/arduino.html" aria-label="Arduino / C++のコード・製作資料を見る">Arduino / C++</a></dt><dd class="skill-detail"><span>振動提示デモ機・</span><wbr><span>体重計製作</span></dd></div>
+<div class="skill-entry"><dt class="skill-tools">MATLAB / Simulink</dt><dd class="skill-detail"><span>装置制御・</span><wbr><span>計測</span></dd></div>
+<div class="skill-entry"><dt class="skill-tools">VIVE Tracker / 筋電センサ</dt><dd class="skill-detail"><span>位置姿勢・</span><wbr><span>筋活動計測</span></dd></div>
+<div class="skill-entry"><dt class="skill-tools">VCA / LMA</dt><dd class="skill-detail"><span>力覚・</span><wbr><span>触覚提示</span></dd></div>
+<div class="skill-entry"><dt class="skill-tools"><a class="skill-link" href="code/cad.html" aria-label="Autodesk Fusion / 3Dプリンタの設計データを見る">Autodesk Fusion / 3Dプリンタ</a></dt><dd class="skill-detail"><span>部品設計・</span><wbr><span>製作</span></dd></div></dl>
     </section>
-
     <section class="section" id="apps" aria-labelledby="apps-heading" tabindex="-1">
-      <div class="section-heading chapter-heading heading-band" data-scroll-beam>
-        <div class="beam-layout">
-        <div class="section-heading-main">
-          <h2 id="apps-heading">開発したアプリ <span lang="en">Apps</span></h2>
-        </div>
-        </div>
-      </div>
-
+      <div class="section-heading"><h2 id="apps-heading">開発したアプリ <span lang="en">Apps</span></h2></div>
       <ul class="app-list">
         <li>
           <a class="app-card" href="https://mega9473.github.io/PlotToPaper/">
-            <div class="app-card-media">
-              <img src="assets/apps/plottopaper.png" width="1200" height="750" alt="PlotToPaperで出力した論文向けグラフの例" loading="lazy" decoding="async">
-            </div>
-            <div class="app-card-body">
-              <div class="app-card-top">
-                <div class="app-card-meta">
-                  <span lang="en">APP / 01</span>
-                  <span class="app-card-pill" lang="en">Web App</span>
-                </div>
-                <h3 lang="en">PlotToPaper</h3>
-                <p class="app-card-desc">論文グラフの体裁調整をもっとラクに</p>
-                <div class="app-card-specs">
-                  <div><span lang="en">purpose</span><span>論文用グラフの体裁調整</span></div>
-                  <div><span lang="en">host</span><span lang="en">mega9473.github.io/PlotToPaper</span></div>
-                </div>
-              </div>
-              <div class="app-card-cta">
-                <span>アプリを開く</span>
-                <span class="app-card-arrow" aria-hidden="true">↗</span>
-              </div>
+            <img src="assets/apps/plottopaper.png" width="1200" height="750" alt="" loading="lazy" decoding="async">
+            <div class="app-card-content">
+              <h3 lang="en">PlotToPaper</h3>
+              <span class="app-card-arrow" aria-hidden="true">↗</span>
+              <p>論文グラフの体裁調整をもっとラクに</p>
             </div>
           </a>
         </li>
       </ul>
     </section>
-
     <section class="section contact-section" id="contact" aria-labelledby="contact-heading" tabindex="-1">
-      <div class="section-heading chapter-heading heading-band" data-scroll-beam>
-        <div class="beam-layout">
-        <div class="section-heading-main">
-          <h2 id="contact-heading">お問い合わせ <span lang="en">Contact</span></h2>
-        </div>
-        </div>
-      </div>
-
-      <div class="contact-box">
-        <p class="contact-description">研究・制作物に関するお問い合わせは，メールでご連絡ください。</p>
-        <div class="contact-actions">
-          <a class="contact-button" href="mailto:mega1723330@gmail.com">メールで問い合わせる <span aria-hidden="true">↗</span></a>
-          <div class="contact-email-group">
-            <p class="contact-email">mega1723330@gmail.com</p>
-            <button type="button" class="copy-email-btn" data-copy-email="mega1723330@gmail.com" aria-label="メールアドレスをコピー">コピー</button>
-          </div>
-        </div>
+      <div class="section-heading"><h2 id="contact-heading">お問い合わせ <span lang="en">Contact</span></h2></div>
+      <p class="contact-description">研究・制作物に関するお問い合わせは，メールでご連絡ください。</p>
+      <div class="contact-actions">
+        <a class="contact-button" href="mailto:mega1723330@gmail.com">メールで問い合わせる</a>
+        <p class="contact-email">mega1723330@gmail.com</p>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer page-width">
-    <div class="footer-palette-bar" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <div class="footer-inner">
-      <p lang="en">Naruhiro Mega · Chuo University</p>
-      <p><span>更新 <time datetime="2026-11-04">2026.11.04</time></span></p>
-    </div>
-  </footer>
-  <script src="assets/portfolio/site.js" defer></script>
-  <script src="assets/portfolio/language.js" defer></script>
-  <script src="assets/portfolio/photo-gallery.js" defer></script>
-  <script src="assets/portfolio/slideshow.js" defer></script>
-  <script src="assets/portfolio/heading-effects.js" defer></script>
-  <script>
-    (() => {
-      const list = document.getElementById('coauthored');
-      function revealLinkedPaper() {
-        const target = document.getElementById(location.hash.slice(1));
-        if (!target || !list.contains(target)) return;
-        list.open = true;
-        requestAnimationFrame(() => target.scrollIntoView({ block:'start', behavior:'instant' }));
-      }
-      window.addEventListener('hashchange', revealLinkedPaper);
-      window.addEventListener('pageshow', revealLinkedPaper);
-    })();
-  </script>
+  <footer class="site-footer page-width"><p>Naruhiro Mega</p><p><span>更新 <time datetime="2026-11-04">2026.11.04</time></span></p></footer>
+  <script src="assets/navigation.js" defer></script>
 </body>
 </html>
