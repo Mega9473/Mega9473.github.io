@@ -1,0 +1,73 @@
+/* Graphite — translucent charcoal, with a diffuse light source behind it. */
+:root{
+ --paper:#0e0f12;--side:#1c1d20;--ink:#faf9f6;--secondary:#d5d5d7;--muted:#b9b9be;
+ --line:rgb(218 222 231 / 20%);--accent:#ff965f;
+}
+body{isolation:isolate}
+.smoked-glass{
+ position:fixed;z-index:-2;pointer-events:none;inset:0;overflow:hidden;
+ background:#0e0f12;contain:strict;
+}
+.smoked-glass canvas{display:block;width:100%;height:100%}
+.smoked-glass::after{
+ position:absolute;inset:0;content:"";background-image:var(--grain);opacity:.041;
+}
+body::before,.home-header::before{background:rgb(92 95 103 / 11%);border-color:rgb(239 241 249 / 15%)}
+:root:not([data-reading]) .home-header::before{background:transparent;border-color:transparent}
+.home-header{background:transparent;transition:background-color .18s ease}
+[data-reading] .home-header{background:rgb(14 15 18 / 94%);backdrop-filter:blur(14px)}
+.home-header .site-title{font-weight:680}
+.profile .profile-identity h1{letter-spacing:.005em;line-height:1.16;font-weight:780}
+.profile .profile-identity .profile-name-secondary{color:#ffa16c;letter-spacing:-.012em}
+.profile .affiliation,.profile .profile-fields{color:var(--secondary);font-weight:400}
+.profile .profile-intro{color:#f1efed;font-weight:400}
+.profile .profile-lab-link{color:var(--ink);font-weight:520}
+.profile .profile-lab-link::after,.profile .profile-lab-link:hover{color:var(--accent)}
+.profile .profile-fields{border-color:var(--line)}
+.selected-awards h2{font-size:14px;color:var(--muted);font-weight:520;letter-spacing:.06em;margin:0 0 9px}
+.selected-awards a strong{font-weight:610}
+.selected-awards a small{font-weight:420}
+@media screen and (min-width:1180px) and (min-height:560px){
+ .selected-awards li:first-child,.selected-awards li+li,.selected-awards li:last-child{border:0}
+ .selected-awards ul:is(:lang(ja),:lang(en)) a{gap:1px;min-height:50px;padding:6px 24px 6px 0}
+ .selected-awards a strong{font-size:clamp(16px,1.14vw,18px)}
+ .selected-awards ul:lang(en) a strong{font-size:clamp(15px,1.12vw,17px)}
+ .selected-awards a small,.selected-awards ul:lang(en) a small{font-size:13px}
+}
+@media(hover:hover) and (pointer:fine){
+ .selected-awards a::after{opacity:0;transform:translate(-3px,-3px);transition:opacity .17s ease,transform .22s ease}
+ .selected-awards a:is(:hover,:focus-visible)::after{opacity:1;transform:none}
+ .selected-awards a:is(:hover,:focus-visible) strong{transform:none}
+}
+.section-heading{margin-bottom:23px;align-items:baseline}
+.section-heading h2{font-size:clamp(36px,3vw,46px);letter-spacing:.01em;line-height:1.22;font-weight:760}
+.section-heading h2:lang(en){letter-spacing:-.035em}
+.section-heading h2 span{font:520 16px/1.4 var(--latin),var(--jp);color:var(--muted);letter-spacing:-.012em}
+.section-heading>p{color:var(--muted);font-size:14px;font-weight:420}
+.publication h3,.publication h3[lang=en]{font-size:clamp(21px,1.63vw,25px);line-height:1.48;letter-spacing:.002em}
+.publication-meta{font-family:var(--latin),var(--jp);font-weight:550;font-size:14px;letter-spacing:.025em}
+.publication-summary{font-weight:400;font-size:16px;line-height:1.86;color:#ececee}
+.publication :is(.venue,.authors){color:var(--muted);font-weight:400}
+.publication .authors strong{color:var(--secondary)}
+.publication-links a{font-weight:520}
+.publication-visual .zoom{background:white}
+@media screen and (min-width:981px) and (min-height:560px){
+ .publications-section{border-top:1px solid var(--line);margin-top:36px;padding-top:32px}
+ :root[data-profile-closed] .smoked-glass{opacity:.27}
+ .smoked-glass{transition:opacity .3s ease}
+}
+@media (width < 981px),screen and (height < 560px){
+ .profile,.profile-demo,.home-header{background:transparent}
+ .section-heading h2{font-size:32px}
+ .section-heading h2 span{font-size:15px}
+ .profile .profile-intro{font-weight:400}
+ .publication h3,.publication h3[lang=en]{font-size:19px}
+ .selected-awards h2{font-size:15px}
+ .selected-awards ul a{padding-right:31px;gap:9px}
+ .selected-awards li+li,.selected-awards li:first-child{border-top-color:var(--line)}
+ .selected-awards li:last-child{border-bottom:1px solid var(--line)}
+}
+@media(prefers-reduced-motion:reduce){
+ .smoked-glass,.home-header,.selected-awards a::after{transition:none}
+}
+@media print{.smoked-glass{display:none}}

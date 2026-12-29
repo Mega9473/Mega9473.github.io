@@ -1,0 +1,88 @@
+/* Break at authored phrase boundaries. Short spans shrink only when the
+   entire phrase would exceed its line at an unusually large text size. */
+:lang(ja):is(.profile-intro,.publication-summary,.award-content p,.venue,
+             .skill-detail,.experience-row p,.contact-description,.item-description) {
+  word-break:auto-phrase;
+  text-wrap:pretty;
+}
+.profile .profile-intro .phrase, .publication h3 .phrase,
+.coauthored-item h4 .phrase, .publication-summary > span, .skill-detail > span,
+[data-ja-parts] > span, .code-page .phrase, .author-name {
+  display:inline-block;
+  max-inline-size:100%;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+[data-ja-parts] > span{white-space:pre-wrap}
+.author-name{white-space:pre;max-width:none}
+.authors{line-break:strict}
+.award-details{
+  display:grid;grid-template-columns:max-content minmax(0,1fr);
+  gap:4px 1em;margin-top:8px;line-height:1.7;text-wrap:pretty;
+}
+.award-details dt{font-weight:550;color:var(--secondary)}
+.award-details dd,#award-towers2026 h3{text-wrap:balance}
+@media (max-width:360px){
+  .award-details{display:block}
+  .award-details dd + dt{margin-top:6px}
+}
+.code-page h2 .phrase{font:inherit;color:inherit;letter-spacing:inherit;margin:0}
+@media (forced-colors:none){
+  /* The focused destination already has an accent bar and a highlighted title. */
+  .award-row:target:focus-visible{outline-color:transparent}
+}
+.profile .profile-intro:lang(ja), .paper-toggle > span:lang(ja),
+.publication-summary:lang(ja), .coauthored-item .paper-toggle > span,
+.code-page .item-heading h2{text-wrap:balance}
+.paper-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.paper-toggle{cursor:pointer;min-height:44px}
+.publication .paper-toggle{padding-block:4px;margin-block:-4px}
+.coauthored-group{scroll-margin-top:8px;padding-top:30px}
+.coauthored-group > h3{margin-bottom:12px;font-weight:650}
+.coauthored-group .coauthored-item{
+  grid-template-columns:52px minmax(0,1fr);
+  column-gap:16px;
+  padding:12px 0;
+}
+.coauthored-item .year{font-size:14px;padding-top:11px;color:var(--accent)}
+.coauthored-item h4,.coauthored-item h4[lang=en]{
+  font-size:clamp(17px,1.32vw,20px);line-height:1.52;font-weight:600
+}
+.coauthored-item .paper-toggle{padding-block:8px}
+.coauthored-item .paper-toggle svg{margin-top:1px}
+.coauthored-item .paper-content{padding-bottom:9px}
+.coauthored-item .authors{margin-top:4px}
+.coauthored-item .publication-links{margin-top:10px}
+.coauthored-item :is(.authors,.venue){color:var(--muted)}
+.coauthored-item .authors strong{color:var(--ink)}
+@media(max-width:780px){
+  .coauthored-group .coauthored-item{display:block;padding-block:16px}
+  .coauthored-group .coauthored-item .year{padding:0;margin-block:0 1px}
+  .coauthored-item .paper-toggle{padding-block:5px}
+  .coauthored-item h4,.coauthored-item h4[lang=en]{font-size:17px}
+  .coauthored-item .paper-content{padding-bottom:2px}
+  .coauthored-item .paper-toggle svg{margin-top:2px}
+}
+@media screen{
+  /* Optional comparison: keep the featured study full width. Use the space
+     left after the profile panel, not the viewport width, to choose columns. */
+  .publications-section[data-columns="2"]{container:papers / inline-size}
+  @container papers (min-width:740px){
+    .publications-list,.coauthored-list{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+      align-items:start;column-gap:clamp(26px,4cqi,44px);
+    }
+    .publication-item:first-child{grid-column:1/-1}
+    .publication-item:not(:first-child) .publication h3{
+      font-size:clamp(18px,2.1cqi,21px);line-height:1.5;
+    }
+    .publication-item:not(:first-child) .paper-toggle{gap:12px}
+    .publication-item:not(:first-child) .publication-visual{display:grid}
+    .publication-item:not(:first-child) .publication-copyright-notice{columns:1}
+    .coauthored-group .coauthored-item{display:block}
+    .coauthored-group .coauthored-item:nth-child(2){border-top:0}
+    .coauthored-item .year{display:block;padding-top:0}
+    .coauthored-group .coauthored-item h4{font-size:17px}
+  }
+}
