@@ -79,25 +79,7 @@
   .coauthored-item .year{color:var(--muted)}
 }
 @media screen and (min-width:981px) and (min-height:560px){
-  :root[data-look]{--bleed:var(--space);--start:clamp(16px,2.4vh,30px)}
-  :root[data-profile-closed]{
-    --edge:max(var(--space), (100vw - var(--rail) - 1152px) / 2);
-    --bleed:var(--edge)
-  }
-  :root[data-look] main>.nameplate{grid-column:2/-1;grid-row:1;width:100%;margin:0 0 var(--book-step)}
-  :root[data-profile-closed] main>.nameplate{grid-column:1/-1}
-  :root[data-look] main>.profile-demo{grid-row:2}
-  .profile .profile-heading{--photo-h:min(36cqi,16vh,134px)}
-  .profile .profile-identity h1:lang(ja),.profile .profile-identity .profile-name-secondary:lang(ja){font-size:min(14.85cqi,8.6vh)}
-  .profile .profile-intro{line-height:1.8}
-  .selected-awards .awards-layout{padding-block:22px 0}
-}
-@media screen and (min-width:1180px) and (min-height:560px){
-  :root[data-look] main>.selected-awards{grid-row:2}
-  .selected-awards .awards-layout{padding:0}
-  .selected-awards ul:is(:lang(ja),:lang(en)) a{gap:2px;padding:6px 26px 6px 0;min-height:48px}
-  .selected-awards a strong{font-size:clamp(16px,1.22vw,19px)}
-  .selected-awards ul:lang(en) a strong{font-size:clamp(15px,1.12vw,18px)}
+  main>.nameplate{grid-column:1/-1;grid-row:1;width:100%}
 }
 @media screen and (max-width:980px),screen and (max-height:559px){
   .nameplate{margin-block:clamp(16px,3vh,32px) 0}
@@ -123,10 +105,6 @@
   .publication .publication-summary{font-size:15px;line-height:1.78}
   .publication .authors,.publication .venue{font-size:13px}
   .publication-meta{margin-bottom:7px;font-size:13px}
-}
-@media screen and (min-width:981px) and (560px <= height <= 710px){
-  .profile .profile-intro{line-height:1.6}
-  .profile .profile-identity .affiliation{margin-top:14px}
 }
 @media print{.nameplate{display:none}}
 /* An open paper gets the full measure of the reading area. */

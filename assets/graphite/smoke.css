@@ -12,8 +12,6 @@ body{isolation:isolate}
 .smoked-glass::after{
  position:absolute;inset:0;content:"";background-image:var(--grain);opacity:.041;
 }
-body::before,.home-header::before{background:rgb(92 95 103 / 11%);border-color:rgb(239 241 249 / 15%)}
-:root:not([data-reading]) .home-header::before{background:transparent;border-color:transparent}
 .home-header{background:transparent;transition:background-color .18s ease}
 [data-reading] .home-header{background:rgb(14 15 18 / 94%);backdrop-filter:blur(14px)}
 .home-header .site-title{font-weight:680}
@@ -27,13 +25,6 @@ body::before,.home-header::before{background:rgb(92 95 103 / 11%);border-color:r
 .selected-awards h2{font-size:14px;color:var(--muted);font-weight:520;letter-spacing:.06em;margin:0 0 9px}
 .selected-awards a strong{font-weight:610}
 .selected-awards a small{font-weight:420}
-@media screen and (min-width:1180px) and (min-height:560px){
- .selected-awards li:first-child,.selected-awards li+li,.selected-awards li:last-child{border:0}
- .selected-awards ul:is(:lang(ja),:lang(en)) a{gap:1px;min-height:50px;padding:6px 24px 6px 0}
- .selected-awards a strong{font-size:clamp(16px,1.14vw,18px)}
- .selected-awards ul:lang(en) a strong{font-size:clamp(15px,1.12vw,17px)}
- .selected-awards a small,.selected-awards ul:lang(en) a small{font-size:13px}
-}
 @media(hover:hover) and (pointer:fine){
  .selected-awards a::after{opacity:0;transform:translate(-3px,-3px);transition:opacity .17s ease,transform .22s ease}
  .selected-awards a:is(:hover,:focus-visible)::after{opacity:1;transform:none}
@@ -53,8 +44,7 @@ body::before,.home-header::before{background:rgb(92 95 103 / 11%);border-color:r
 .publication-visual .zoom{background:white}
 @media screen and (min-width:981px) and (min-height:560px){
  .publications-section{border-top:1px solid var(--line);margin-top:36px;padding-top:32px}
- :root[data-profile-closed] .smoked-glass{opacity:.27}
- .smoked-glass{transition:opacity .3s ease}
+ .smoked-glass{opacity:.31}
 }
 @media (width < 981px),screen and (height < 560px){
  .profile,.profile-demo,.home-header{background:transparent}

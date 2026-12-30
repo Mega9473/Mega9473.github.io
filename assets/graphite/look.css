@@ -2,10 +2,8 @@
  color-scheme:dark;
  --ink:#f4f4f2;--paper:#111214;--side:#1b1d20;--accent:#ff8b50;--secondary:#d0d1d5;--muted:#afb2bb;
  --line:#383b40;--sel:#ffb082;--placeholder:#202227;--header-rule:var(--accent);
- --column:clamp(335px,30.8vw,446px);
 }
 .header-identity .site-title svg{color:#ff7733}
-.home-header:before,body:before{border-right:1px solid #303135;box-sizing:border-box}
 .home-header nav a:after{transform-origin:right}
 .home-header nav a:hover:after{transform-origin:left}
 .profile .affiliation{color:var(--secondary)}
@@ -28,12 +26,6 @@
 .contact-button:hover,.contact-button:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .site-footer{border-color:var(--line)}
 .skip-link{background:#23262a}
-@media screen and (981px <= width <= 1200px) and (height >= 560px){
- :root{--column:306px}
-}
-@media screen and (981px <= width <= 1330px) and (710px < height < 810px){
- .profile .profile-intro{line-height:1.62}
-}
 @media (width < 981px),screen and (height < 560px){
  .profile .profile-fields{color:var(--secondary)}
  .profile .profile-fields [lang=en]{font-size:13px}
@@ -43,86 +35,6 @@
 @media(max-width:370px){
  .profile .profile-fields [lang=en]{font-size:12px}
 }
-/* The edge of the fixed profile doubles as its handle in the reading layout. */
-@media screen and (min-width:981px) and (min-height:560px){
- :root[data-look]{
-   --rail:48px;
-   --reading-width:min(1152px,100% - var(--rail) - var(--space)*2);
- }
- .home-header .header-inner{grid-template-columns:var(--column) 1fr auto}
- :root[data-profile-closed] :is(.home-header .header-inner,main,.site-footer){
-   width:var(--reading-width);
-   margin-inline:calc((100% - var(--reading-width) + var(--rail))/2) auto;
- }
- :root[data-profile-closed] .home-header .header-inner{grid-template-columns:auto 1fr auto}
- :root[data-profile-closed] :is(body,.home-header)::before{transform:translateX(calc(var(--rail) - 100%))}
- :root[data-profile-closed] .profile{
-   transform:translateX(calc(var(--rail) - 100% - max(var(--gutter),(100vw - var(--content-width))/2)));
- }
- body > .profile-toggle{
-   position:fixed;inset:0 auto 0 calc(var(--pad) + var(--column) - var(--rail)/2);
-   width:var(--rail);height:100%;display:grid;place-items:center;
-   grid-template-columns:1fr;padding:0;z-index:21;color:var(--muted);
- }
- body > .profile-toggle::before{
-   inset:0;background:transparent;border:none;border-radius:0;transition:background-color .14s;
- }
- body > .profile-toggle::after{
-   content:"";position:absolute;inset:50% auto auto 50%;width:1px;height:48px;
-   transform:translate(-1px,-50%);background:currentColor;transition:opacity .14s ease-out .10s;
- }
- body > .profile-toggle[aria-expanded=false]::after{opacity:0;transition-delay:0s}
- body > .profile-toggle svg{
-   grid-area:1/1;color:inherit;transform:translateX(-12px);width:19px;height:19px;
-   transition:transform .22s cubic-bezier(.22,.75,.22,1),color .15s;
- }
- body > .profile-toggle[aria-expanded=false]{left:0;color:var(--accent)}
- body > .profile-toggle[aria-expanded=false] svg{transform:scaleX(-1) scale(1.15)}
- /* Sliding away from a stationary pointer should not start a second hover. */
- :root[data-profile-moving] body > .profile-toggle::before{background:transparent;transition:none}
- :root[data-profile-moving] body > .profile-toggle svg{transition-property:transform}
- body > .profile-toggle:focus-visible{outline-offset:-3px}
- body > .profile-toggle:is(:focus-visible,:active) svg{color:var(--accent)}
- body > .profile-toggle[aria-expanded=false]:is(:focus-visible,:active)::before{
-   background:color-mix(in srgb,var(--accent) 8%,transparent)
- }
- @media(hover:hover) and (pointer:fine){
-   body > .profile-toggle:hover{color:var(--accent)}
-   body > .profile-toggle[aria-expanded=true]:hover::before{background:transparent}
-   body > .profile-toggle[aria-expanded=false]:hover::before{
-     background:color-mix(in srgb,var(--accent) 6%,transparent)
-   }
- }
-}
-/* Keep the two views of the experiment together without stretching the clip
-   across the reading area. Awards share its row when there is room for both. */
 @media screen and (max-width:980px),screen and (max-height:559px){
  .profile-demo video:not(:fullscreen){max-width:630px;margin-inline:auto}
-}
-@media screen and (981px <= width < 1180px) and (min-height:560px){
- .profile-demo{width:min(100%,600px);justify-self:center}
-}
-@media screen and (min-width:1180px) and (min-height:560px){
- :root[data-look] main{grid-template-columns:var(--column) minmax(0,1fr) clamp(272px,22.5vw,338px)}
- :root[data-look] main>.section{grid-column:2/-1}
- :root[data-look] .selected-awards{grid-row:1;grid-column:3;align-self:center}
- :root[data-profile-closed] main{
-   grid-template-columns:min(60%,680px) minmax(0,1fr);
-   column-gap:var(--space);
- }
- :root[data-profile-closed] main>.section{grid-column:1/-1}
- :root[data-profile-closed] main>.selected-awards{grid-column:2}
- .profile-demo{align-self:center}
- .selected-awards .awards-layout{padding:0}
- .selected-awards h2{margin-bottom:9px;font-size:17px}
- .selected-awards ul:is(:lang(ja),:lang(en)) a{
-   display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
-   gap:2px;padding:7px 23px 7px 0;min-height:54px
- }
- .selected-awards a strong{font-size:15px}
- .selected-awards a small{font-size:13px}
- .selected-awards li:last-child{border-bottom:1px solid var(--line)}
- .selected-awards ul:lang(en) a strong{font-size:14px}
- .selected-awards ul:lang(en) a small{font-size:12px}
- .publications-section{margin-top:24px}
 }

@@ -1,4 +1,4 @@
-/* Two typographic studies on the fixed B layout */
+/* Profile typography and navigation. */
 :root{
  --heading:var(--latin),var(--jp);--header-rule:var(--accent);
  --video-radius:0;--onhover:var(--ink);--award-line:var(--line);
@@ -144,19 +144,15 @@
  .profile .profile-fields [lang=en],.profile .keyword-label,.selected-awards small{font-size:12px}
  .profile .affiliation,.profile .profile-lab-link{font-size:13px}
 }
-/* Only the two-column desktop layout has a fixed profile. */
-.profile-toggle{display:none}
 @media screen and (min-width:981px) and (min-height:560px){
  :root[data-look]{
-   --column:clamp(300px,25vw,366px);
-   --space:clamp(26px,2.6vw,42px);
+   --space:clamp(30px,4.45vw,78px);
    --gutter:clamp(30px,3.4vw,60px);
-   --content-width:1380px;
-   --reading-width:min(1152px,100% - var(--gutter)*2);
+   --content-width:1152px;
  }
  .home-header{position:fixed;inset:0 0 auto}
  .home-header+main{padding-top:calc(var(--start) + var(--head))}
- .home-header .header-inner{column-gap:var(--space);grid-template-columns:var(--column) auto 1fr auto}
+ .home-header .header-inner{column-gap:var(--space);grid-template-columns:minmax(205px,max-content) 1fr auto}
  .home-header .header-identity{min-width:0}
  .home-header .site-title{letter-spacing:-.032em}
  .home-header nav{justify-content:flex-end;gap:clamp(10px,2.1vw,40px)}
@@ -165,58 +161,11 @@
  .home-header .language-switch::before{
    content:"";position:absolute;left:calc(var(--space)/-2);height:18px;border-left:1px solid var(--line)
  }
- .profile .profile-intro .phrase{display:inline;word-break:normal;word-break:auto-phrase}
- .profile .profile-intro:lang(ja){text-wrap:balance}
- .profile-toggle{
-   display:grid;grid-template-columns:20px auto;align-items:center;justify-self:start;
-   min-height:44px;padding:8px 12px;column-gap:8px;position:relative;isolation:isolate;
-   border:0;background:transparent;cursor:pointer;color:var(--secondary);
-   font:550 14px/1.4 var(--latin),var(--jp);white-space:nowrap;
- }
- .profile-toggle::before{
-   content:"";position:absolute;inset:3px 0;z-index:-1;border-radius:4px;
-   border:1px solid color-mix(in srgb,var(--ink) 21%,var(--paper));
-   transition:background-color .15s,border-color .15s;
- }
- .profile-toggle span{grid-area:1/2;justify-self:start}
- .profile-toggle[aria-expanded=true] .toggle-show,
- .profile-toggle[aria-expanded=false] .toggle-hide{visibility:hidden}
- .profile-toggle svg{width:20px;height:20px;color:var(--accent)}
- .toggle-direction{transform-origin:14.5px 12px;transition:transform .18s cubic-bezier(.22,.75,.22,1)}
- .profile-toggle[aria-expanded=false] .toggle-direction{transform:scaleX(-1)}
- .profile-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
- .profile-toggle:is(:focus-visible,:active){color:var(--ink)}
- .profile-toggle:active::before{background:color-mix(in srgb,var(--accent) 15%,var(--paper))}
- @media (hover:hover){
-   .profile-toggle:hover{color:var(--ink)}
-   .profile-toggle:hover::before{
-     border-color:color-mix(in srgb,var(--accent) 60%,var(--paper));
-     background:color-mix(in srgb,var(--accent) 7%,var(--paper));
-   }
- }
-
- /* The header stays in place. Slide the side surface and its contents together. */
- .profile{background:transparent}
- .selected-awards ul:lang(en) a{grid-template-columns:1.2fr 1fr}
- :root[data-profile-closed] :is(body,.home-header)::before{transform:translateX(-100%)}
- :root[data-profile-closed] .profile{
-   transform:translateX(calc(-100% - max(var(--gutter),(100vw - var(--content-width))/2)));
-   opacity:0;visibility:hidden;pointer-events:none;
- }
- :root[data-profile-moving],:root[data-profile-moving] body{overflow-x:clip}
- :root[data-profile-moving] :is(.profile-demo,.publication-visual .zoom){transform-origin:0 0}
- :root[data-profile-moving] .selected-awards{justify-self:start;margin-inline:0}
- :root[data-profile-closed] main{
-   grid-template-columns:minmax(0,1fr);column-gap:0;width:var(--reading-width);
- }
- :root[data-profile-closed] main>:is(.profile-demo,.section,.selected-awards){grid-column:1}
- :root[data-profile-closed] .site-footer{width:var(--reading-width);margin-inline:auto}
- :root[data-profile-closed] :is(.publication-summary,.publication-copyright-notice){max-width:55em}
+ :is(.publication-summary,.publication-copyright-notice){max-width:55em}
 }
 @media screen and (981px <= width < 1150px) and (min-height:560px){
  .home-header nav{gap:6px}
  .home-header nav a,.home-header nav a:lang(en){padding-inline:6px;font-size:14px}
- .profile-toggle{font-size:13px;column-gap:6px;padding-inline:9px}
 }
 /* Supplementary implementation files under Experience. */
 .research-files{margin-top:28px;border-top:1px solid var(--line)}

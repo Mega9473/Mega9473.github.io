@@ -45,7 +45,7 @@
    forced.addEventListener('change',settle);
    let width=innerWidth;
    addEventListener('resize',()=>{if(width!==innerWidth){width=innerWidth;settle()}});
-   new MutationObserver(settle).observe(root,{attributes:true,attributeFilter:['lang','data-profile-closed']});
+   new MutationObserver(settle).observe(root,{attributes:true,attributeFilter:['lang']});
 
    // The paper and its heading share one origin, measured from the plus sign.
    function wash(row,toggle,meta,timing){
