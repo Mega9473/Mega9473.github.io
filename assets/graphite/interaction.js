@@ -3,19 +3,30 @@
  english=()=>root.lang==='en', edition=root.dataset.edition,
  svg=path=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
  const header=q('header'), nav=list('header nav a'), headings=nav.map(a=>q(a.hash));
+ const nameplate=q('.nameplate'), lettering=q('span',nameplate);
  let pending=false;
  function update(){
    pending=false;
-   const at=header.offsetHeight+Math.min(.24*innerHeight,180);
+   const edge=header.getBoundingClientRect().bottom;
+   const at=edge+Math.min(.24*innerHeight,180);
+   const pastName=nameplate.getBoundingClientRect().bottom<=edge+.5;
+   const title=lettering.getBoundingClientRect();
+   const visibility=Math.max(0,Math.min(1,1+2*(title.top-edge)/Math.max(1,title.height)));
    let position=-1;
    headings.forEach((h,i)=>{if(h.getBoundingClientRect().top<at) position=i});
    if(scrollY+innerHeight>=root.scrollHeight-3)position=headings.length-1;
+   // The large name and the navigation share the orange surface until it clears the header.
+   root.toggleAttribute('data-reading',pastName);
+   // Fade the large letters as the fixed bar covers them, leaving the wave intact.
+   lettering.style.opacity=String(visibility);
    nav.forEach((a,i)=>{if(i===position)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
  }
  function sync(){if(!pending){pending=true;requestAnimationFrame(update)}}
  addEventListener('scroll',sync,{passive:true});
  addEventListener('resize',sync);
- new ResizeObserver(sync).observe(q('main'));
+ const layout=new ResizeObserver(sync);
+ [q('main'),header,nameplate].forEach(el=>layout.observe(el));
+ sync();
  const dlg=document.createElement('dialog');
  dlg.className='viewer';
  dlg.innerHTML='<button type="button" class="close">'+svg('<path d="m5 5 14 14M19 5 5 19"/>')+'</button><img class="enlarged" alt="">';
@@ -47,47 +58,24 @@
    addEventListener('resize',()=>{if(width!==innerWidth){width=innerWidth;settle()}});
    new MutationObserver(settle).observe(root,{attributes:true,attributeFilter:['lang']});
 
-   // The paper and its heading share one origin, measured from the plus sign.
-   function wash(row,toggle,meta,timing){
+   // The graphite surface spreads from the plus. The title never changes polarity.
+   function wash(row,toggle,timing){
      row.dataset.wash='';
-     const mark=q('svg',toggle);
-     const icon=mark.getBoundingClientRect();
+     const icon=q('svg',toggle).getBoundingClientRect();
      const bounds=row.getBoundingClientRect();
      const sheet=getComputedStyle(row,'::before');
      const x=icon.left+icon.width/2, y=icon.top+icon.height/2;
      const dx=x-bounds.left-parseFloat(sheet.left);
      const dy=y-bounds.top-row.clientTop;
-     const feather=Math.min(300,Math.max(108,dx*.29));
+     const feather=Math.min(260,Math.max(96,dx*.23));
      const end=Math.hypot(dx,Math.max(dy,bounds.bottom-y))+feather;
-     function origin(el,left,top){
-       el.style.setProperty('--wash-x',left+'px');
-       el.style.setProperty('--wash-y',top+'px');
-     }
-     origin(row,dx,dy);
-     for(const el of [q('span',toggle),meta]){
-       const rect=el.getBoundingClientRect();
-       origin(el,x-rect.left,y-rect.top);
-     }
+     row.style.setProperty('--wash-x',dx+'px');
+     row.style.setProperty('--wash-y',dy+'px');
      row.style.setProperty('--feather',feather+'px');
-     const sweep={...timing,easing:'cubic-bezier(.28,.18,.23,1)'};
-     const light=row.animate([
+     return row.animate([
        {'--wash-radius':-feather+'px'},
        {'--wash-radius':end+'px'}
-     ],sweep);
-     // At radius zero the soft edge crosses the icon. Use neutral ink there.
-     const atIcon=feather/(end+feather);
-     const dark=getComputedStyle(row.parentNode).getPropertyValue('--accent').trim();
-     const paper=getComputedStyle(row).getPropertyValue('--accent').trim();
-     const ink=mark.animate([
-       {color:dark,offset:0},
-       {color:'#fff',offset:.6*atIcon},
-       {color:'#fff',offset:atIcon},
-       {color:'#07080a',offset:atIcon},
-       {color:'#07080a',offset:1.4*atIcon},
-       {color:paper,offset:2*atIcon},
-       {color:paper,offset:1}
-     ],sweep);
-     return [light,ink];
+     ],{...timing,easing:'cubic-bezier(.28,.18,.23,1)'});
    }
    const articles=list('.publication, [data-fold-papers] .coauthored-item article');
    articles.forEach((article,i)=>{
@@ -129,17 +117,15 @@
        if(!runs.length){
          more.hidden=false;
          more.dataset.folding='';
-         const timing={duration:row?540:300,fill:'both'};
-         const narrow=row&&row.clientWidth<600;
-         if(row)runs.push(...wash(row,toggle,meta,timing));
+         const timing={duration:row?440:300,fill:'both'};
+         if(row)runs.push(wash(row,toggle,timing));
          runs.push(more.animate([
-           {gridTemplateRows:'minmax(0, 0fr)',offset:0},
-           {gridTemplateRows:'minmax(0, 0fr)',offset:row ? .09 : .03,easing:'cubic-bezier(.32,.03,.21,1)'},
+           {gridTemplateRows:'minmax(0, 0fr)',easing:'cubic-bezier(.32,.03,.21,1)'},
            {gridTemplateRows:'minmax(0, 1fr)'}
          ],timing));
          runs.push(inner.animate([
            {opacity:0,offset:0},
-           {opacity:0,offset:row ? (narrow ? .27 : .39) : .08,easing:'ease-out'},
+           {opacity:0,offset:row ? .18 : .08,easing:'ease-out'},
            {opacity:1,offset:row ? .78 : .88},
            {opacity:1,offset:1}
          ],timing));

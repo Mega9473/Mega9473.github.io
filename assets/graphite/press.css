@@ -1,4 +1,9 @@
 /* A continuous masthead. The right edge of the surface meets the page edge. */
+@property --bar-depth {
+  syntax:"<percentage>";
+  inherits:false;
+  initial-value:0%;
+}
 @media screen {
   :root{
     --paper-ink:#131416;
@@ -24,18 +29,25 @@
     position:absolute;inset:0;display:block;width:100%;height:100%;
     fill:none;stroke:currentColor;stroke-width:1.7;pointer-events:none;
   }
-  .home-header{transition:none}
-  :root:not([data-reading]) .home-header{
-    --header-rule:var(--paper-ink);--onhover:var(--paper-ink);
+  /* Keep the labels legible on the way through the midtone, even on reversal. */
+  :root .home-header{
+    --bar-depth:0%;
+    --bar-ink:color-mix(in srgb,black,white clamp(0%,(var(--bar-depth) - 35.5%) * 1000,100%));
+    --bar-accent:color-mix(in srgb,var(--bar-ink),var(--accent) clamp(0%,(var(--bar-depth) - 46%) * 2,100%));
+    --onhover:var(--bar-ink);
+    --surface:color-mix(in srgb,var(--cover-color),var(--paper) var(--bar-depth));
+    background-color:var(--surface);
+    background-color:rgb(from var(--surface) r g b / max(94%,194% - var(--bar-depth)));
+    color:var(--bar-ink);
+    transition:--bar-depth 240ms cubic-bezier(.4,0,.2,1);
   }
-  :root:not([data-reading]) .home-header :is(nav,.language-switch){
-    color:var(--paper-ink);--line:rgb(19 20 22 / 30%);--accent:var(--paper-ink)
-  }
+  :root[data-reading] .home-header{--bar-depth:100%;transition-duration:290ms}
+  .home-header :is(nav,.language-switch){--accent:var(--bar-accent);--line:color-mix(in srgb,currentColor 24%,transparent)}
+  .home-header .site-title svg{color:var(--bar-accent)}
+  .home-header .site-title{outline-color:var(--bar-accent)}
+  .home-header nav a,.home-header nav a:is(:hover,:active,:focus-visible){transition:none}
   .home-header .language-switch button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.32em}
   .home-header nav a{font-weight:570}
-  :root:not([data-reading]) .home-header nav a:focus-visible{outline-color:var(--paper-ink)}
-  :root:not([data-reading]) .site-title svg{color:var(--paper-ink)}
-  :root:not([data-reading]) .site-title{outline-color:var(--paper-ink)}
   .selected-awards a::after{opacity:.9;transform:none;width:16px;height:16px}
   .selected-awards a:is(:hover,:focus-visible)::after{opacity:1;transform:translate(2px,2px)}
   .selected-awards h2{font-weight:660;letter-spacing:.02em}
@@ -74,7 +86,6 @@
     --edge:max(var(--gutter), (var(--layout-width,100vw) - var(--content-width)) / 2);
     --after-name:clamp(18px,4.75vw,32px);
   }
-  :root:not([data-reading]) .home-header{color:var(--paper-ink);background:var(--cover-color)}
   .nameplate{
     margin:0 auto;width:100%;padding:clamp(10px,2.5vw,23px) var(--pad) var(--after-name);
     background:var(--cover-color)

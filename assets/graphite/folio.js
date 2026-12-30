@@ -20,11 +20,6 @@
   name.setAttribute('role', 'heading');
   name.setAttribute('aria-level', '1');
 
-  // The site name remains available on scrolling back from the index.
-  new IntersectionObserver(([entry]) => {
-    document.documentElement.toggleAttribute('data-past-name', !entry.isIntersecting);
-  }, {rootMargin: '-70px 0px 0px 0px'}).observe(name);
-
   // Show the date only at the beginning of each run, retaining a date on
   // every individual entry for assistive technology.
   let year = '';

@@ -12,8 +12,9 @@ body{isolation:isolate}
 .smoked-glass::after{
  position:absolute;inset:0;content:"";background-image:var(--grain);opacity:.041;
 }
-.home-header{background:transparent;transition:background-color .18s ease}
-[data-reading] .home-header{background:rgb(14 15 18 / 94%);backdrop-filter:blur(14px)}
+/* Keep the wave diffused while the dark surface fades back to orange. */
+.home-header{background:transparent;transition:background-color .18s ease;backdrop-filter:blur(14px)}
+[data-reading] .home-header{background:rgb(14 15 18 / 94%)}
 .home-header .site-title{font-weight:680}
 .profile .profile-identity h1{letter-spacing:.005em;line-height:1.16;font-weight:780}
 .profile .profile-identity .profile-name-secondary{color:#ffa16c;letter-spacing:-.012em}

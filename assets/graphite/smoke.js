@@ -164,9 +164,6 @@
   size.observe(layer);
   size.observe(profile);
   split.addEventListener('change', resize);
-  function scroll() { root.toggleAttribute('data-reading', scrollY > 8); }
-  addEventListener('scroll', scroll, {passive:true});
-  scroll();
   resize();
   sync();
 })();
