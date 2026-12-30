@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" data-edition="b" data-look="graphite" data-light="amber" data-folio>
+<html lang="ja" data-edition="b" data-look="graphite" data-light="amber" data-folio data-cover="press">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,7 +34,9 @@
   <link rel="stylesheet" href="assets/graphite/look.css">
   <link rel="stylesheet" href="assets/graphite/reading.css">
   <link rel="stylesheet" id="smoke-theme" href="assets/graphite/smoke.css">
-  <link rel="stylesheet" id="folio-theme" href="assets/graphite/folio.css">
+  <link rel="stylesheet" id="folio-theme" href="assets/graphite/folio.css?v=20261230">
+  <link rel="preload" as="font" type="font/woff2" href="assets/graphite/fonts/archivo.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/graphite/press.css?v=20261230">
 </head>
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
@@ -58,6 +60,7 @@
   </header>
   <main id="main" tabindex="-1">
     <div id="top" class="origin" tabindex="-1"></div>
+    <div class="cover-field" aria-hidden="true"></div>
     <section class="profile" aria-labelledby="profile-name" tabindex="-1">
       <div class="page-width profile-layout">
         <div class="profile-content">
@@ -305,13 +308,14 @@
     </section>
   </main>
   <footer class="site-footer page-width"><p>Naruhiro Mega</p><p><span>更新 <time datetime="2026-12-29">2026.12.29</time></span></p></footer>
-  <script defer src="assets/graphite/folio.js"></script>
+  <script defer src="assets/graphite/folio.js?v=20261230"></script>
+  <script defer src="assets/graphite/pressure.js?v=20261230"></script>
   <script defer src="assets/graphite/reading.js"></script>
   <script src="assets/language.js?v=20261229" defer></script>
-  <script src="assets/navigation.js" defer></script>
+  <script src="assets/navigation.js?v=20261230" defer></script>
   <script src="assets/profile-video.js" defer></script>
-  <script defer src="assets/graphite/interaction.js"></script>
-  <script defer src="assets/graphite/studio.js"></script>
+  <script defer src="assets/graphite/interaction.js?v=20261230"></script>
+  <script defer src="assets/graphite/studio.js?v=20261230"></script>
   <script defer src="assets/graphite/smoke.js"></script>
 </body>
 </html>

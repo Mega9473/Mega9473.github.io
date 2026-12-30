@@ -38,6 +38,7 @@
     const show = english ? 'Show profile' : 'プロフィールを開く';
     root.toggleAttribute('data-profile-closed', !expanded);
     profile.inert = !expanded;
+    document.querySelector('.nameplate').setAttribute('aria-hidden', String(expanded));
     toggle.setAttribute('aria-expanded', String(expanded));
     toggle.setAttribute('aria-label', expanded ? hide : show);
     if (!edgeControl) {
@@ -54,7 +55,7 @@
     let distance = Infinity;
     const markers = document.querySelectorAll(
       '.profile-demo, .selected-awards, .selected-awards li, main .section, main h2, '
-      + '.publication, .publication h3, .paper-content > *, .coauthored-item, .award-row, '
+      + '.publication, .publication h3, .paper-inner > *, .coauthored-item, .award-row, '
       + '.experience-row, .qualification-row, .group-heading, .research-files, .skill-entry, .app-card, .contact-actions'
     );
     for (const el of markers) {
@@ -73,9 +74,21 @@
   // can then reverse the motion from wherever the video and text actually are.
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const moving = new Set();
+  const cover = document.querySelector('.cover-field');
+  const logo = header.querySelector('.site-title svg');
+  // Carry the ink change across the M at the same position as the sliding edge.
+  const movingInk = logo.firstElementChild.cloneNode();
+  movingInk.classList.add('moving-ink');
+  logo.append(movingInk);
+  function logoFrame() {
+    const {left,width}=logo.getBoundingClientRect();
+    const edge=cover.getBoundingClientRect().left;
+    const right = 100 * (1 - (edge-left)/width);
+    return {clipPath: 'inset(-10% ' + right + '% -10% -10%)'};
+  }
   const pieces = [
-    '.nameplate', '.profile-demo', '.selected-awards', 'main > .section', '.site-footer',
-    '.section-heading > p', '.publication-item', '.paper-toggle > svg', '.paper-content > *',
+    '.cover-field', '.nameplate', '.nameplate span', '.relief', '.profile-demo', '.selected-awards', 'main > .section', '.site-footer',
+    '.section-heading > p', '.publication-item', '.paper-toggle > svg', '.paper-inner > *',
     '.publication-visual .zoom', '.image-credit', '.coauthored-item', '.award-row', '.award-link',
     '.experience-row', '.qualification-row', '.research-files', '.research-files summary svg',
     '.skill-entry', '.app-card', '.site-footer p:last-child',
@@ -100,16 +113,17 @@
     if (window.KeyframeEffect && 'pseudoElement' in KeyframeEffect.prototype) {
       panels.push([header, '::before'], [document.body, '::before']);
     }
-    return {before, panels: panels.map(([el, pseudo]) => ({el, pseudo, from: panelFrame(el, pseudo)}))};
+    return {before, ink:logoFrame(), panels: panels.map(([el, pseudo]) => ({el, pseudo, from: panelFrame(el, pseudo)}))};
   }
 
-  function moveContent({before, panels}) {
+  function moveContent({before, ink, panels}) {
     // Reserve the final row heights once. Resize the player itself so native
     // controls keep their size, and let the award arrows follow its right edge.
     const timing = {duration: closed ? 260 : 320, easing: 'cubic-bezier(.22,.75,.22,1)'};
     const shifts = new Map();
     // Share one clock with the backdrop, including during a rapid reversal.
     const moves = panels.map(part => ({...part, to: panelFrame(part.el, part.pseudo)}));
+    moves.push({el:movingInk, from:ink, to:logoFrame()});
     for (const [el, start] of before) {
       const end = el.getBoundingClientRect();
       if (!start.width || !end.width || Math.min(start.top, end.top) > innerHeight ||
@@ -120,8 +134,13 @@
       shifts.set(el, {x, y});
       const dx = x - (parent?.x || 0);
       const dy = y - (parent?.y || 0);
+      if (el.matches('.cover-field, .nameplate span, .relief')) {
+        const from = {transform: `translate(${dx}px, ${dy}px) scale(${start.width/end.width}, ${start.height/end.height})`};
+        moves.push({el, from, to: {transform: 'none'}});
+        continue;
+      }
       const resize = el.matches('.selected-awards') || (edgeControl && el.matches('.profile-demo'));
-      const scale = !resize && el.matches('.nameplate, .profile-demo, .zoom') ? start.width / end.width : 1;
+      const scale = !resize && el.matches('.profile-demo, .zoom') ? start.width / end.width : 1;
       if (Math.abs(dx) + Math.abs(dy) < .5 && scale === 1 && !resize) continue;
       const from = {transform: `translate(${dx}px, ${dy}px) scale(${scale})`};
       const to = {transform: 'none'};

@@ -16,24 +16,9 @@
   name.append(lettering);
   document.querySelector('.profile').before(name);
 
-  // Draw the two peaks of the M as a bundle of vibrating strings.
-  const ns = 'http://www.w3.org/2000/svg';
-  const mark = document.createElementNS(ns, 'svg');
-  mark.setAttribute('viewBox', '0 0 296 122');
-  mark.setAttribute('focusable','false');
-  for (let line=0; line<26; line++) {
-    const t = line/25, x = 42*t;
-    const path = document.createElementNS(ns, 'path');
-    path.setAttribute('d', [
-      'M0 75',
-      'C', 42+x*.23,75, 47+x,7+67*t, 76+x,7+67*t,
-      'C', 103+x,7+67*t, 118+x*.57,113-54*t, 145+x*.57,113-54*t,
-      'C', 171+x*.57,113-54*t, 177+x*.81,12+46*t, 203+x*.81,12+46*t,
-      'C', 232+x*.81,12+46*t, 250+x*.38,75, 296,75
-    ].join(' '));
-    mark.append(path);
-  }
-  name.append(mark);
+  lettering.lang = 'en';
+  name.setAttribute('role', 'heading');
+  name.setAttribute('aria-level', '1');
 
   // The site name remains available on scrolling back from the index.
   new IntersectionObserver(([entry]) => {

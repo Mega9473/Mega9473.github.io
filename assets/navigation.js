@@ -3,6 +3,7 @@
   let frame = 0;
   const header = document.querySelector('.site-header');
   const updateHeaderOffset = () => {
+    document.documentElement.style.setProperty('--layout-width', document.documentElement.clientWidth + 'px');
     if (header) document.documentElement.style.setProperty('--header-offset', `${Math.ceil(header.getBoundingClientRect().height) + 24}px`);
   };
   updateHeaderOffset();
