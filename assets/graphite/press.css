@@ -151,9 +151,20 @@
   }
   html .profile .profile-intro:lang(ja){
     margin-top:24px;font-size:clamp(17px,1.28vw,18px);font-weight:500;line-height:1.76;letter-spacing:0;
+    font-feature-settings:"palt";text-wrap:balance;
   }
   .profile .profile-intro:lang(en){margin-top:24px;font-size:17px;line-height:1.54}
-  .profile .profile-intro .phrase:nth-of-type(n+9){font-weight:400}
+  /* Use proportional Japanese punctuation and let the phrases follow the column width. */
+  .profile .profile-intro:lang(ja) .phrase{font-size:clamp(1rem,5.6cqi,1em)}
+  .profile .profile-intro:lang(ja) .phrase:nth-of-type(n+9){
+    font-size:clamp(1rem,5.1cqi,1em);font-weight:400;letter-spacing:-.014em
+  }
+}
+@media screen and (min-width:981px) and (min-height:560px){
+  /* Keep the text clear of the 24px of the toggle inside the profile. */
+  html .profile .profile-intro:lang(ja){
+    text-wrap:pretty;margin-inline-end:min(0px,calc(28px - var(--space)));
+  }
 }
 @media screen and (max-width:980px),screen and (max-height:710px) {
   .profile .profile-identity .affiliation{font-size:13px}
