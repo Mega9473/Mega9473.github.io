@@ -7,7 +7,6 @@
   const japaneseTitle = document.title;
   const text = {
     '本文へ移動': 'Skip to content',
-    'キーワード：': 'Keywords:',
     '主な受賞': 'Selected Awards',
     '実装・解析': 'Code & Analysis',
     '論文': 'Papers',
@@ -211,7 +210,10 @@
     document.createTextNode('Master’s program in Precision Engineering')
   ]);
   translateGroup(document.querySelector('.profile-intro'),
-    'My research in haptics, VR and teleoperation combines force and vibrotactile feedback. I study how vibration patterns change perceived stiffness, springiness and contact.');
+    'Naruhiro Mega studies how force and vibration can recreate the sensation of touch');
+  translateGroup(document.querySelector('.profile-theme dt'), 'Research focus:');
+  translateGroup(document.querySelector('.profile-theme dd'), 'How vibrotactile stimulation affects force perception');
+  translateGroup(document.querySelector('.profile-keywords dt'), 'Keywords:');
   translateGroup(document.querySelector('.profile-lab-link'), 'Biomechatronics Laboratory');
   document.querySelectorAll('.section-heading h2').forEach(heading => {
     translateGroup(heading, heading.querySelector('[lang="en"]')?.textContent);

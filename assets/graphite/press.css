@@ -53,10 +53,8 @@
   .selected-awards h2{font-weight:660;letter-spacing:.02em}
   .selected-awards a strong{font-weight:610}
   .section .section-heading h2,.section .section-heading h2:lang(en){letter-spacing:-.035em}
-  .profile .profile-intro{letter-spacing:.008em;font-weight:440}
   .profile .profile-lab-link{text-underline-offset:.22em}
   .home-header .language-switch button{min-height:40px}
-  .profile .profile-intro .phrase:nth-of-type(n+9){color:var(--secondary)}
   .language-switch button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.32em}
   .home-header nav a::after {transition:transform .22s cubic-bezier(.2,.75,.2,1)}
   .paper-toggle:focus-visible{outline-offset:6px}
@@ -97,7 +95,6 @@
   }
   .profile .profile-layout{padding-block:22px 24px}
   .profile .profile-identity .affiliation{margin-top:15px}
-  .profile .profile-intro{line-height:1.75}
   .selected-awards .awards-layout{padding-top:22px}
 }
 @media screen and (max-width:435px){
@@ -128,28 +125,54 @@
   .profile .profile-identity .profile-lab-link{
     margin-top:4px;font-size:15px;font-weight:640;line-height:1.55;
   }
-  html .profile .profile-intro:lang(ja){
-    margin-top:24px;font-size:clamp(17px,1.28vw,18px);font-weight:500;line-height:1.76;letter-spacing:0;
+  html .profile .profile-copy .profile-intro{
+    margin:clamp(20px,5.4cqi,26px) 0 0;font-size:clamp(1rem,5.1cqi,1.25rem);
+    line-height:1.52;font-weight:600;color:var(--ink);letter-spacing:0;
     font-feature-settings:"palt";text-wrap:balance;
   }
-  .profile .profile-intro:lang(en){margin-top:24px;font-size:17px;line-height:1.54}
-  /* Use proportional Japanese punctuation and let the phrases follow the column width. */
-  .profile .profile-intro:lang(ja) .phrase{font-size:clamp(1rem,5.6cqi,1em)}
-  .profile .profile-intro:lang(ja) .phrase:nth-of-type(n+9){
-    font-size:clamp(1rem,5.1cqi,1em);font-weight:400;letter-spacing:-.014em
+  .profile .profile-copy .profile-intro:lang(en){
+    font-size:clamp(1.0625rem,4.6cqi,1.25rem);line-height:1.45;
+  }
+  .profile .profile-intro:lang(ja) .phrase{
+    display:inline-block;max-inline-size:100%;white-space:normal;word-break:normal;
+  }
+  .profile .profile-intro .phrase [lang=en]{margin-inline:.12em;font-weight:650}
+  .profile-topics{
+    margin:10px 0 0;display:grid;row-gap:9px;
+    font-feature-settings:"palt";line-height:1.65;
+  }
+  .profile-topics>div{
+    display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:.22em;
+  }
+  .profile-topics:lang(en)>div{column-gap:.45em}
+  .profile-topics dt,.profile-topics dd{margin:0}
+  .profile-topics dd{overflow-wrap:anywhere;text-wrap:pretty}
+  .profile-theme{font-size:clamp(.875rem,4.4cqi,1rem);font-weight:400;color:var(--ink)}
+  .profile-theme:lang(en){font-size:clamp(.9375rem,3.75cqi,1rem)}
+  .profile-theme dt{color:var(--secondary)}
+  .profile-theme dd:lang(ja){text-wrap:balance}
+  .profile-theme dd span{display:inline-block;max-inline-size:100%;word-break:keep-all}
+  .profile-keywords{
+    font-size:clamp(.8125rem,3.2cqi,.875rem);font-weight:300;color:var(--muted);letter-spacing:.014em;
   }
 }
 @media screen and (max-width:980px),screen and (max-height:559px) {
   .profile .profile-identity .affiliation{font-size:13px}
   .profile .profile-identity .profile-lab-link{font-size:14.5px}
-  html .profile .profile-intro:lang(ja),.profile .profile-intro:lang(en){
-    margin-top:19px;font-size:clamp(16px,4.35vw,17px)
-  }
 }
 @media screen and (min-width:981px) and (min-height:560px){
-  /* The profile scrolls with the experiment and the three featured awards. */
+  /* Center the profile across the experiment and the three featured awards. */
+  main{
+    grid-template-columns:minmax(0,46fr) minmax(0,54fr);
+    --profile-inset:clamp(0px,12.5vw - 124px,32px);
+  }
   main>.profile{
-    grid-column:1;grid-row:2/4;align-self:start;min-width:0;background:transparent;
+    grid-column:1;grid-row:2/4;align-self:center;min-width:0;background:transparent;
+    margin-inline:var(--profile-inset);
+  }
+  /* Move the video and awards together without shrinking either one. */
+  main>:is(.profile-demo,.selected-awards){
+    margin-inline:calc(0px - var(--profile-inset)) var(--profile-inset);
   }
   main>.profile-demo{grid-column:2;grid-row:2;align-self:start;justify-self:start}
   main>.profile-demo video:not(:fullscreen){width:100%;max-width:none}
@@ -158,7 +181,7 @@
   .section.publications-section{margin-top:clamp(48px,4.1vw,76px)}
 
   .profile .profile-heading{
-    --photo-h:clamp(112px,9.25vw,132px);
+    --photo-h:clamp(124px,10.25vw,146px);
     grid-template-rows:auto;column-gap:clamp(18px,1.7vw,26px);align-items:center;
   }
   .profile .profile-portrait{grid-row:1;align-self:center}
@@ -166,21 +189,11 @@
     grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:start;margin:0;line-height:1;
   }
   .profile .profile-identity :is(h1,.profile-name-secondary):lang(ja){
-    font-size:clamp(31px,3vw,44px);align-self:start;margin-left:-.04em;line-height:1.12;
+    font-size:clamp(35px,3.33vw,48px);align-self:start;margin-left:-.04em;line-height:1.12;
   }
   .profile .profile-identity .affiliation{margin-top:10px;line-height:1.48;font-size:14px}
   .profile .profile-identity .profile-lab-link{margin-top:4px;font-size:15px}
   .profile .profile-identity .profile-lab-link:lang(en){font-size:14px}
-  html .profile .profile-intro:lang(ja){
-    margin:24px 0 0;font-size:clamp(17px,1.38vw,20px);line-height:1.68;letter-spacing:.012em;
-  }
-  .profile .profile-intro:lang(ja) .phrase:nth-of-type(n+9){font-size:.94em;letter-spacing:.008em}
-  .profile .profile-intro:lang(en){margin:24px 0 0;line-height:1.63}
-  .profile .profile-fields{
-    margin-top:19px;padding:0;display:flex;flex-wrap:wrap;gap:0 6px;border:0;font-size:14px;
-  }
-  .profile .profile-fields .keyword-label{display:block;margin:0}
-  .profile .profile-fields span[lang=en]{font-size:14px}
 
   .selected-awards .awards-layout{padding:0}
   .selected-awards h2{display:flex;gap:16px;align-items:center;margin-bottom:8px;font-size:14px}
@@ -199,7 +212,4 @@
   .selected-awards ul:lang(en) li a strong{font-size:clamp(13px,1.05vw,15px)}
   .selected-awards ul li a small{font-size:13px;line-height:1.5;color:var(--muted)}
   .selected-awards a::after{width:14px;right:0;top:4px}
-}
-@media screen and (min-width:981px) and (560px <= height <= 660px){
-  .profile .profile-intro:lang(en){font-size:16px}
 }
